@@ -80,7 +80,7 @@ def test_smd_uses_sample_size_weighted_pooled_standard_deviation() -> None:
 
 
 def test_impossible_numeric_zero_sentinels_are_analysis_missing_only() -> None:
-    raw = load_uci_heart_sources()
+    raw = load_uci_heart_sources(missing_value_policy="as_recorded")
     prepared = prepare_distribution_data(raw)
     assert int((raw.loc[raw["source"].eq("Switzerland"), "chol"] == 0).sum()) == 123
     assert prepared.loc[prepared["source"].eq("Switzerland"), "chol"].isna().all()
@@ -93,6 +93,12 @@ def test_impossible_numeric_zero_sentinels_are_analysis_missing_only() -> None:
         ("Long Beach VA", "trestbps", 0.0, 1),
     }
     assert int((raw.loc[raw["source"].eq("Switzerland"), "chol"] == 0).sum()) == 123
+    # The zero_as_missing loader and the analysis-only recode must agree exactly.
+    zero_missing = load_uci_heart_sources()
+    pd.testing.assert_frame_equal(
+        zero_missing[["chol", "trestbps"]].reset_index(drop=True),
+        prepared[["chol", "trestbps"]].reset_index(drop=True),
+    )
 
 
 def test_cholesterol_extreme_result_is_not_reported_as_observed_distribution_shift() -> None:

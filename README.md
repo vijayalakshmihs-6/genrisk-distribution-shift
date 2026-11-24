@@ -12,8 +12,12 @@ validated medical system.
 The study uses the official UCI Heart Disease collection and preserves its
 four sources: Cleveland, Hungary, Switzerland, and Long Beach VA. Cleveland,
 Hungary, and Switzerland form the development pool. Long Beach VA is held out
-as an external source. The seven features are `age`, `sex`, `cp`, `trestbps`,
-`chol`, `restecg`, and `thalach`; the target maps 0 to 0 and 1–4 to 1.
+as an external source (its feature availability influenced feature selection, so it is
+not completely untouched). The seven features are `age`, `sex`, `cp`, `trestbps`,
+`chol`, `restecg`, and `thalach`; the target maps 0 to 0 and 1–4 to 1. Zero `chol`/`trestbps` are treated as
+missing in the zero-as-missing scenario (results in `results/uci_heart_disease_zero_as_missing/`,
+matched against an as-recorded rerun); the original results are preserved in
+`results/uci_heart_disease/`. See `docs/research/`.
 
 The models are unweighted Logistic Regression and Random Forest. Numeric
 features use training-only median imputation; categorical features use

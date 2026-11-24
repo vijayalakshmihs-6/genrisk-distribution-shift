@@ -35,11 +35,12 @@ from .uci_heart_disease import (
     load_uci_heart_sources,
     repeated_group_stratified_splits,
     repository_root,
+    results_root,
 )
 
 NUMERIC_FEATURES = ("age", "trestbps", "chol", "thalach")
 MODEL_NAMES = ("logistic_regression", "random_forest")
-PRIMARY_RESULTS = repository_root() / "results" / "uci_heart_disease"
+PRIMARY_RESULTS = results_root()
 DIAGNOSTICS_RESULTS = PRIMARY_RESULTS / "diagnostics"
 
 
@@ -371,12 +372,22 @@ def _make_plots(output: Path, data: pd.DataFrame, predictions: pd.DataFrame, rel
 
 def _report(output: Path, distribution: dict[str, Any], missing: dict[str, Any], source: dict[str, Any], reliability: dict[str, Any], complete_case: dict[str, Any]) -> None:
     va = reliability["evaluations"]["B_external_va"]
+    primary = json.loads((PRIMARY_RESULTS / "metrics.json").read_text(encoding="utf-8"))
+    policy = json.loads((PRIMARY_RESULTS / "run_metadata.json").read_text(encoding="utf-8"))["missing_value_policy"]
+    a_auc = {m: primary["experiment_a_summary"][m]["roc_auc_mean"] for m in MODEL_NAMES}
+    b_auc = {m: primary["experiment_b"][m]["metrics"]["roc_auc"] for m in MODEL_NAMES}
+    summary_sentence = (
+        f"The primary study (missing-value policy `{policy}`) found mean random-split ROC-AUC of "
+        f"{a_auc['logistic_regression']:.4f} for Logistic Regression and {a_auc['random_forest']:.4f} for Random Forest, "
+        f"versus {b_auc['logistic_regression']:.4f} and {b_auc['random_forest']:.4f} on the held-out Long Beach VA source. "
+        "This phase investigates descriptive explanations without changing the protocol or results."
+    )
     lines = [
         "# Phase 2 diagnostic investigation: UCI Heart Disease",
         "",
         "## Summary of the first study",
         "",
-        "The primary study found development-source mean ROC-AUC of 0.8646 for Logistic Regression and 0.8589 for Random Forest, versus 0.6668 and 0.6556 on the held-out Long Beach VA source. This phase investigates descriptive explanations without changing the original protocol or results.",
+        summary_sentence,
         "",
         "## Feature distribution shift",
         "",

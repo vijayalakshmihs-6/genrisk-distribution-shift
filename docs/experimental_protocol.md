@@ -1,7 +1,9 @@
 # Experimental protocol
 
 Development sources are pooled Cleveland, Hungary, and Switzerland records.
-Long Beach VA is an untouched external test source. The seven selected
+Long Beach VA is a held-out external test source: it is excluded from every fitting stage, but its
+feature availability influenced feature selection, so it is not completely untouched (see
+`docs/research/research_design_audit.md`). The seven selected
 features are `age`, `sex`, `cp`, `trestbps`, `chol`, `restecg`, and `thalach`.
 The binary target is 0 versus 1–4.
 

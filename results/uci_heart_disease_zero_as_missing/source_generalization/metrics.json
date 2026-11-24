@@ -1,0 +1,955 @@
+{
+  "source_holdout": {
+    "folds": [
+      {
+        "evaluation": "holdout_cleveland",
+        "model": "logistic_regression",
+        "training_sources": "Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 42,
+        "training_record_count": 417,
+        "held_out_record_count": 303,
+        "training_class_counts": {
+          "0": 196,
+          "1": 221
+        },
+        "held_out_class_counts": {
+          "0": 164,
+          "1": 139
+        },
+        "record_count": 303,
+        "class_counts": {
+          "0": 164,
+          "1": 139
+        },
+        "roc_auc": 0.8478241796806456,
+        "pr_auc": 0.8192821162432905,
+        "balanced_accuracy": 0.7770222846113353,
+        "accuracy": 0.7722772277227723,
+        "sensitivity": 0.8345323741007195,
+        "specificity": 0.7195121951219512,
+        "precision": 0.7160493827160493,
+        "f1_score": 0.770764119601329,
+        "brier_score": 0.1589537611578089,
+        "log_loss": 0.488684998973157
+      },
+      {
+        "evaluation": "holdout_cleveland",
+        "model": "random_forest",
+        "training_sources": "Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 42,
+        "training_record_count": 417,
+        "held_out_record_count": 303,
+        "training_class_counts": {
+          "0": 196,
+          "1": 221
+        },
+        "held_out_class_counts": {
+          "0": 164,
+          "1": 139
+        },
+        "record_count": 303,
+        "class_counts": {
+          "0": 164,
+          "1": 139
+        },
+        "roc_auc": 0.8052509212142481,
+        "pr_auc": 0.7738909287734387,
+        "balanced_accuracy": 0.7008685734339357,
+        "accuracy": 0.6963696369636964,
+        "sensitivity": 0.7553956834532374,
+        "specificity": 0.6463414634146342,
+        "precision": 0.6441717791411042,
+        "f1_score": 0.695364238410596,
+        "brier_score": 0.1815204987165383,
+        "log_loss": 0.5353618579637726
+      },
+      {
+        "evaluation": "holdout_hungary",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Switzerland",
+        "held_out_source": "Hungary",
+        "random_seed": 42,
+        "training_record_count": 426,
+        "held_out_record_count": 294,
+        "training_class_counts": {
+          "0": 172,
+          "1": 254
+        },
+        "held_out_class_counts": {
+          "0": 188,
+          "1": 106
+        },
+        "record_count": 294,
+        "class_counts": {
+          "0": 188,
+          "1": 106
+        },
+        "roc_auc": 0.8437374548374147,
+        "pr_auc": 0.7586141946805016,
+        "balanced_accuracy": 0.7797069450020073,
+        "accuracy": 0.7551020408163265,
+        "sensitivity": 0.8679245283018868,
+        "specificity": 0.6914893617021277,
+        "precision": 0.6133333333333333,
+        "f1_score": 0.71875,
+        "brier_score": 0.1971213408820755,
+        "log_loss": 0.6192421915107748
+      },
+      {
+        "evaluation": "holdout_hungary",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Switzerland",
+        "held_out_source": "Hungary",
+        "random_seed": 42,
+        "training_record_count": 426,
+        "held_out_record_count": 294,
+        "training_class_counts": {
+          "0": 172,
+          "1": 254
+        },
+        "held_out_class_counts": {
+          "0": 188,
+          "1": 106
+        },
+        "record_count": 294,
+        "class_counts": {
+          "0": 188,
+          "1": 106
+        },
+        "roc_auc": 0.8265254917703733,
+        "pr_auc": 0.6936416033340119,
+        "balanced_accuracy": 0.7508028904054597,
+        "accuracy": 0.7312925170068028,
+        "sensitivity": 0.8207547169811321,
+        "specificity": 0.6808510638297872,
+        "precision": 0.5918367346938775,
+        "f1_score": 0.6877470355731226,
+        "brier_score": 0.18688915343915344,
+        "log_loss": 0.6008983071583499
+      },
+      {
+        "evaluation": "holdout_switzerland",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Hungary",
+        "held_out_source": "Switzerland",
+        "random_seed": 42,
+        "training_record_count": 597,
+        "held_out_record_count": 123,
+        "training_class_counts": {
+          "0": 352,
+          "1": 245
+        },
+        "held_out_class_counts": {
+          "0": 8,
+          "1": 115
+        },
+        "record_count": 123,
+        "class_counts": {
+          "0": 8,
+          "1": 115
+        },
+        "roc_auc": 0.817391304347826,
+        "pr_auc": 0.9844806872958405,
+        "balanced_accuracy": 0.7168478260869565,
+        "accuracy": 0.7967479674796748,
+        "sensitivity": 0.808695652173913,
+        "specificity": 0.625,
+        "precision": 0.96875,
+        "f1_score": 0.8815165876777251,
+        "brier_score": 0.14275826456278187,
+        "log_loss": 0.44710248638003364
+      },
+      {
+        "evaluation": "holdout_switzerland",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Hungary",
+        "held_out_source": "Switzerland",
+        "random_seed": 42,
+        "training_record_count": 597,
+        "held_out_record_count": 123,
+        "training_class_counts": {
+          "0": 352,
+          "1": 245
+        },
+        "held_out_class_counts": {
+          "0": 8,
+          "1": 115
+        },
+        "record_count": 123,
+        "class_counts": {
+          "0": 8,
+          "1": 115
+        },
+        "roc_auc": 0.8668478260869565,
+        "pr_auc": 0.9893883035282932,
+        "balanced_accuracy": 0.7619565217391304,
+        "accuracy": 0.7723577235772358,
+        "sensitivity": 0.7739130434782608,
+        "specificity": 0.75,
+        "precision": 0.978021978021978,
+        "f1_score": 0.8640776699029126,
+        "brier_score": 0.1623960252935863,
+        "log_loss": 0.49332519343191505
+      }
+    ],
+    "mean_by_model": {
+      "logistic_regression": {
+        "roc_auc": 0.8363176462886287,
+        "balanced_accuracy": 0.7578590185667663,
+        "accuracy": 0.7747090786729246,
+        "sensitivity": 0.8370508515255063,
+        "specificity": 0.6786671856080263,
+        "precision": 0.7660442386831275,
+        "f1_score": 0.7903435690930181,
+        "brier_score": 0.16627778886755543
+      },
+      "random_forest": {
+        "roc_auc": 0.8328747463571927,
+        "balanced_accuracy": 0.7378759951928421,
+        "accuracy": 0.7333399591825783,
+        "sensitivity": 0.78335448130421,
+        "specificity": 0.6923975090814739,
+        "precision": 0.7380101639523199,
+        "f1_score": 0.7490629812955437,
+        "brier_score": 0.17693522581642604
+      }
+    }
+  },
+  "random_split_benchmark": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "runs": [
+      {
+        "evaluation": "random_development_split",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 0,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 293,
+          "1": 284
+        },
+        "held_out_class_counts": {
+          "0": 67,
+          "1": 76
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 67,
+          "1": 76
+        },
+        "roc_auc": 0.885899450117832,
+        "pr_auc": 0.9017462127779049,
+        "balanced_accuracy": 0.8258051846032992,
+        "accuracy": 0.8251748251748252,
+        "sensitivity": 0.8157894736842105,
+        "specificity": 0.835820895522388,
+        "precision": 0.8493150684931506,
+        "f1_score": 0.8322147651006712,
+        "brier_score": 0.13466939772859768,
+        "log_loss": 0.422983589185676
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 0,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 293,
+          "1": 284
+        },
+        "held_out_class_counts": {
+          "0": 67,
+          "1": 76
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 67,
+          "1": 76
+        },
+        "roc_auc": 0.8653770620581305,
+        "pr_auc": 0.8894950828600808,
+        "balanced_accuracy": 0.749018067556952,
+        "accuracy": 0.7482517482517482,
+        "sensitivity": 0.7368421052631579,
+        "specificity": 0.7611940298507462,
+        "precision": 0.7777777777777778,
+        "f1_score": 0.7567567567567568,
+        "brier_score": 0.15044817404817404,
+        "log_loss": 0.4714472353032481
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 1,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 292,
+          "1": 285
+        },
+        "held_out_class_counts": {
+          "0": 68,
+          "1": 75
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 68,
+          "1": 75
+        },
+        "roc_auc": 0.8407843137254902,
+        "pr_auc": 0.8222489160296937,
+        "balanced_accuracy": 0.775,
+        "accuracy": 0.7762237762237763,
+        "sensitivity": 0.8,
+        "specificity": 0.75,
+        "precision": 0.7792207792207793,
+        "f1_score": 0.7894736842105263,
+        "brier_score": 0.16230442567200695,
+        "log_loss": 0.4941773820392209
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 1,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 292,
+          "1": 285
+        },
+        "held_out_class_counts": {
+          "0": 68,
+          "1": 75
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 68,
+          "1": 75
+        },
+        "roc_auc": 0.8534313725490196,
+        "pr_auc": 0.8601187772461161,
+        "balanced_accuracy": 0.790392156862745,
+        "accuracy": 0.7902097902097902,
+        "sensitivity": 0.7866666666666666,
+        "specificity": 0.7941176470588235,
+        "precision": 0.8082191780821918,
+        "f1_score": 0.7972972972972973,
+        "brier_score": 0.15527241647241646,
+        "log_loss": 0.48459679855777366
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 2,
+        "training_record_count": 576,
+        "held_out_record_count": 144,
+        "training_class_counts": {
+          "0": 284,
+          "1": 292
+        },
+        "held_out_class_counts": {
+          "0": 76,
+          "1": 68
+        },
+        "record_count": 144,
+        "class_counts": {
+          "0": 76,
+          "1": 68
+        },
+        "roc_auc": 0.8595201238390093,
+        "pr_auc": 0.8287342815789793,
+        "balanced_accuracy": 0.7902476780185759,
+        "accuracy": 0.7916666666666666,
+        "sensitivity": 0.7647058823529411,
+        "specificity": 0.8157894736842105,
+        "precision": 0.7878787878787878,
+        "f1_score": 0.7761194029850746,
+        "brier_score": 0.1522721799640249,
+        "log_loss": 0.46308854935590815
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 2,
+        "training_record_count": 576,
+        "held_out_record_count": 144,
+        "training_class_counts": {
+          "0": 284,
+          "1": 292
+        },
+        "held_out_class_counts": {
+          "0": 76,
+          "1": 68
+        },
+        "record_count": 144,
+        "class_counts": {
+          "0": 76,
+          "1": 68
+        },
+        "roc_auc": 0.8646478328173375,
+        "pr_auc": 0.8399044935847769,
+        "balanced_accuracy": 0.7461300309597523,
+        "accuracy": 0.75,
+        "sensitivity": 0.6764705882352942,
+        "specificity": 0.8157894736842105,
+        "precision": 0.7666666666666667,
+        "f1_score": 0.71875,
+        "brier_score": 0.15218734567901235,
+        "log_loss": 0.4533908189245207
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 3,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 288,
+          "1": 289
+        },
+        "held_out_class_counts": {
+          "0": 72,
+          "1": 71
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 72,
+          "1": 71
+        },
+        "roc_auc": 0.8035993740219092,
+        "pr_auc": 0.783634377056949,
+        "balanced_accuracy": 0.7272104851330203,
+        "accuracy": 0.7272727272727273,
+        "sensitivity": 0.7183098591549296,
+        "specificity": 0.7361111111111112,
+        "precision": 0.7285714285714285,
+        "f1_score": 0.723404255319149,
+        "brier_score": 0.18925269322317462,
+        "log_loss": 0.5738625843836147
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 3,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 288,
+          "1": 289
+        },
+        "held_out_class_counts": {
+          "0": 72,
+          "1": 71
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 72,
+          "1": 71
+        },
+        "roc_auc": 0.8052621283255086,
+        "pr_auc": 0.8190877348907419,
+        "balanced_accuracy": 0.7063771517996871,
+        "accuracy": 0.7062937062937062,
+        "sensitivity": 0.7183098591549296,
+        "specificity": 0.6944444444444444,
+        "precision": 0.6986301369863014,
+        "f1_score": 0.7083333333333334,
+        "brier_score": 0.18669891219891221,
+        "log_loss": 0.556097657944616
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 4,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 287,
+          "1": 290
+        },
+        "held_out_class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "roc_auc": 0.916242661448141,
+        "pr_auc": 0.8985036751627896,
+        "balanced_accuracy": 0.861252446183953,
+        "accuracy": 0.8601398601398601,
+        "sensitivity": 0.9142857142857143,
+        "specificity": 0.8082191780821918,
+        "precision": 0.8205128205128205,
+        "f1_score": 0.8648648648648649,
+        "brier_score": 0.11383017247922643,
+        "log_loss": 0.37399745339947804
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 4,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 287,
+          "1": 290
+        },
+        "held_out_class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "roc_auc": 0.8925636007827789,
+        "pr_auc": 0.8851237070564772,
+        "balanced_accuracy": 0.7915851272015655,
+        "accuracy": 0.7902097902097902,
+        "sensitivity": 0.8571428571428571,
+        "specificity": 0.726027397260274,
+        "precision": 0.75,
+        "f1_score": 0.8,
+        "brier_score": 0.1352109557109557,
+        "log_loss": 0.41128861937920347
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 5,
+        "training_record_count": 576,
+        "held_out_record_count": 144,
+        "training_class_counts": {
+          "0": 283,
+          "1": 293
+        },
+        "held_out_class_counts": {
+          "0": 77,
+          "1": 67
+        },
+        "record_count": 144,
+        "class_counts": {
+          "0": 77,
+          "1": 67
+        },
+        "roc_auc": 0.8813723589842993,
+        "pr_auc": 0.8662288248358185,
+        "balanced_accuracy": 0.8260321767784455,
+        "accuracy": 0.8263888888888888,
+        "sensitivity": 0.8208955223880597,
+        "specificity": 0.8311688311688312,
+        "precision": 0.8088235294117647,
+        "f1_score": 0.8148148148148148,
+        "brier_score": 0.13553782403744138,
+        "log_loss": 0.4280521515841933
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 5,
+        "training_record_count": 576,
+        "held_out_record_count": 144,
+        "training_class_counts": {
+          "0": 283,
+          "1": 293
+        },
+        "held_out_class_counts": {
+          "0": 77,
+          "1": 67
+        },
+        "record_count": 144,
+        "class_counts": {
+          "0": 77,
+          "1": 67
+        },
+        "roc_auc": 0.8662531498352394,
+        "pr_auc": 0.8705193417498649,
+        "balanced_accuracy": 0.795212250436131,
+        "accuracy": 0.7986111111111112,
+        "sensitivity": 0.746268656716418,
+        "specificity": 0.8441558441558441,
+        "precision": 0.8064516129032258,
+        "f1_score": 0.7751937984496124,
+        "brier_score": 0.14958873456790123,
+        "log_loss": 0.45485190329216085
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 6,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 295,
+          "1": 282
+        },
+        "held_out_class_counts": {
+          "0": 65,
+          "1": 78
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 65,
+          "1": 78
+        },
+        "roc_auc": 0.8658777120315583,
+        "pr_auc": 0.8714421889765613,
+        "balanced_accuracy": 0.7974358974358975,
+        "accuracy": 0.7902097902097902,
+        "sensitivity": 0.717948717948718,
+        "specificity": 0.8769230769230769,
+        "precision": 0.875,
+        "f1_score": 0.7887323943661971,
+        "brier_score": 0.1513676369922888,
+        "log_loss": 0.4786355594250724
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 6,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 295,
+          "1": 282
+        },
+        "held_out_class_counts": {
+          "0": 65,
+          "1": 78
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 65,
+          "1": 78
+        },
+        "roc_auc": 0.8623274161735701,
+        "pr_auc": 0.8878592061709981,
+        "balanced_accuracy": 0.7717948717948718,
+        "accuracy": 0.7692307692307693,
+        "sensitivity": 0.7435897435897436,
+        "specificity": 0.8,
+        "precision": 0.8169014084507042,
+        "f1_score": 0.7785234899328859,
+        "brier_score": 0.15244576534576534,
+        "log_loss": 0.49433717550904455
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 7,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 287,
+          "1": 290
+        },
+        "held_out_class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "roc_auc": 0.850880626223092,
+        "pr_auc": 0.8128050180915534,
+        "balanced_accuracy": 0.8032289628180038,
+        "accuracy": 0.8041958041958042,
+        "sensitivity": 0.7571428571428571,
+        "specificity": 0.8493150684931506,
+        "precision": 0.828125,
+        "f1_score": 0.7910447761194029,
+        "brier_score": 0.15580110656855659,
+        "log_loss": 0.4859733162487475
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 7,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 287,
+          "1": 290
+        },
+        "held_out_class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "roc_auc": 0.8261252446183954,
+        "pr_auc": 0.8017699720931535,
+        "balanced_accuracy": 0.7749510763209393,
+        "accuracy": 0.7762237762237763,
+        "sensitivity": 0.7142857142857143,
+        "specificity": 0.8356164383561644,
+        "precision": 0.8064516129032258,
+        "f1_score": 0.7575757575757576,
+        "brier_score": 0.17336728826728826,
+        "log_loss": 0.5305142081875914
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 8,
+        "training_record_count": 576,
+        "held_out_record_count": 144,
+        "training_class_counts": {
+          "0": 291,
+          "1": 285
+        },
+        "held_out_class_counts": {
+          "0": 69,
+          "1": 75
+        },
+        "record_count": 144,
+        "class_counts": {
+          "0": 69,
+          "1": 75
+        },
+        "roc_auc": 0.8573913043478261,
+        "pr_auc": 0.8331716944039135,
+        "balanced_accuracy": 0.7663768115942029,
+        "accuracy": 0.7638888888888888,
+        "sensitivity": 0.7066666666666667,
+        "specificity": 0.8260869565217391,
+        "precision": 0.8153846153846154,
+        "f1_score": 0.7571428571428571,
+        "brier_score": 0.15526862849607356,
+        "log_loss": 0.4748722613891019
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 8,
+        "training_record_count": 576,
+        "held_out_record_count": 144,
+        "training_class_counts": {
+          "0": 291,
+          "1": 285
+        },
+        "held_out_class_counts": {
+          "0": 69,
+          "1": 75
+        },
+        "record_count": 144,
+        "class_counts": {
+          "0": 69,
+          "1": 75
+        },
+        "roc_auc": 0.8599033816425121,
+        "pr_auc": 0.8518345663679467,
+        "balanced_accuracy": 0.7663768115942029,
+        "accuracy": 0.7638888888888888,
+        "sensitivity": 0.7066666666666667,
+        "specificity": 0.8260869565217391,
+        "precision": 0.8153846153846154,
+        "f1_score": 0.7571428571428571,
+        "brier_score": 0.15816797839506172,
+        "log_loss": 0.4775129878326114
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "logistic_regression",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 9,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 287,
+          "1": 290
+        },
+        "held_out_class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "roc_auc": 0.8469667318982388,
+        "pr_auc": 0.8425754342775246,
+        "balanced_accuracy": 0.7552837573385518,
+        "accuracy": 0.7552447552447552,
+        "sensitivity": 0.7571428571428571,
+        "specificity": 0.7534246575342466,
+        "precision": 0.7464788732394366,
+        "f1_score": 0.75177304964539,
+        "brier_score": 0.16074804570590728,
+        "log_loss": 0.4949946088895904
+      },
+      {
+        "evaluation": "random_development_split",
+        "model": "random_forest",
+        "training_sources": "Cleveland+Hungary+Switzerland",
+        "held_out_source": "Cleveland",
+        "random_seed": 9,
+        "training_record_count": 577,
+        "held_out_record_count": 143,
+        "training_class_counts": {
+          "0": 287,
+          "1": 290
+        },
+        "held_out_class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "record_count": 143,
+        "class_counts": {
+          "0": 73,
+          "1": 70
+        },
+        "roc_auc": 0.8212328767123288,
+        "pr_auc": 0.8311761314990959,
+        "balanced_accuracy": 0.7689823874755382,
+        "accuracy": 0.7692307692307693,
+        "sensitivity": 0.7571428571428571,
+        "specificity": 0.7808219178082192,
+        "precision": 0.7681159420289855,
+        "f1_score": 0.762589928057554,
+        "brier_score": 0.17274110334110335,
+        "log_loss": 0.53796587460574
+      }
+    ],
+    "summary_by_model": {
+      "logistic_regression": {
+        "roc_auc_mean": 0.8608534656637395,
+        "roc_auc_std": 0.030052541976818455,
+        "balanced_accuracy_mean": 0.792787339990395,
+        "balanced_accuracy_std": 0.039073580925933486,
+        "accuracy_mean": 0.7920405982905983,
+        "accuracy_std": 0.03895572133206587,
+        "sensitivity_mean": 0.7772887550766954,
+        "sensitivity_std": 0.06291537137927074,
+        "specificity_mean": 0.8082859249040947,
+        "specificity_std": 0.04674475269243122,
+        "precision_mean": 0.8039310902712783,
+        "precision_std": 0.044689080683471716,
+        "f1_score_mean": 0.7889584864568948,
+        "f1_score_std": 0.04104644125345135,
+        "brier_score_mean": 0.15110521108672983,
+        "brier_score_std": 0.020045396330063737
+      },
+      "random_forest": {
+        "roc_auc_mean": 0.8517124065514821,
+        "roc_auc_std": 0.026158405568038296,
+        "balanced_accuracy_mean": 0.7660819932002385,
+        "balanced_accuracy_std": 0.02679902372219241,
+        "accuracy_mean": 0.766215034965035,
+        "accuracy_std": 0.026876156574280743,
+        "sensitivity_mean": 0.7443385714864306,
+        "sensitivity_std": 0.049829499148099754,
+        "specificity_mean": 0.7878254149140466,
+        "specificity_std": 0.048520472552623796,
+        "precision_mean": 0.7814598951183693,
+        "precision_std": 0.03746579353387175,
+        "f1_score_mean": 0.7612163218546054,
+        "f1_score_std": 0.02972566923445207,
+        "brier_score_mean": 0.15861286740265906,
+        "brier_score_std": 0.014879327851254795
+      }
+    }
+  },
+  "degradation_random_mean_minus_source_holdout_mean": {
+    "logistic_regression": {
+      "roc_auc": 0.024535819375110846,
+      "balanced_accuracy": 0.03492832142362867,
+      "accuracy": 0.017331519617673652,
+      "sensitivity": -0.05976209644881092,
+      "specificity": 0.12961873929606837,
+      "precision": 0.03788685158815075,
+      "f1_score": -0.0013850826361232471,
+      "brier_score": -0.015172577780825591
+    },
+    "random_forest": {
+      "roc_auc": 0.01883766019428934,
+      "balanced_accuracy": 0.028205998007396427,
+      "accuracy": 0.03287507578245663,
+      "sensitivity": -0.03901590981777947,
+      "specificity": 0.09542790583257266,
+      "precision": 0.04344973116604944,
+      "f1_score": 0.012153340559061698,
+      "brier_score": -0.018322358413766976
+    }
+  },
+  "features": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "restecg",
+    "thalach"
+  ],
+  "target_mapping": {
+    "0": 0,
+    "1-4": 1
+  },
+  "threshold": 0.5,
+  "models": [
+    "logistic_regression",
+    "random_forest"
+  ],
+  "preprocessing": "Reused training-only imputation, encoding, and model-specific scaling from the primary study."
+}

@@ -1,0 +1,122 @@
+{
+  "logistic_regression": {
+    "resamples_requested": 2000,
+    "resamples_valid": 2000,
+    "invalid_resamples": 0,
+    "confidence_level": 0.95,
+    "metric_valid_resamples": {
+      "roc_auc": 2000,
+      "pr_auc": 2000,
+      "balanced_accuracy": 2000,
+      "accuracy": 2000,
+      "sensitivity": 2000,
+      "specificity": 2000,
+      "precision": 2000,
+      "f1_score": 2000,
+      "brier_score": 2000,
+      "log_loss": 2000
+    },
+    "intervals": {
+      "roc_auc": {
+        "lower": 0.5904414396631136,
+        "upper": 0.7707790498749835
+      },
+      "pr_auc": {
+        "lower": 0.7697136763166763,
+        "upper": 0.8911737743025933
+      },
+      "balanced_accuracy": {
+        "lower": 0.5372447032504277,
+        "upper": 0.6786755165153308
+      },
+      "accuracy": {
+        "lower": 0.6666666666666666,
+        "upper": 0.7772277227722773
+      },
+      "sensitivity": {
+        "lower": 0.7837837837837838,
+        "upper": 0.9
+      },
+      "specificity": {
+        "lower": 0.23529411764705882,
+        "upper": 0.5098039215686274
+      },
+      "precision": {
+        "lower": 0.7628205128205128,
+        "upper": 0.8323602794411177
+      },
+      "f1_score": {
+        "lower": 0.780327868852459,
+        "upper": 0.8571428571428571
+      },
+      "brier_score": {
+        "lower": 0.1505739877931483,
+        "upper": 0.20583449344889423
+      },
+      "log_loss": {
+        "lower": 0.47260585354173307,
+        "upper": 0.6259703246801905
+      }
+    }
+  },
+  "random_forest": {
+    "resamples_requested": 2000,
+    "resamples_valid": 2000,
+    "invalid_resamples": 0,
+    "confidence_level": 0.95,
+    "metric_valid_resamples": {
+      "roc_auc": 2000,
+      "pr_auc": 2000,
+      "balanced_accuracy": 2000,
+      "accuracy": 2000,
+      "sensitivity": 2000,
+      "specificity": 2000,
+      "precision": 2000,
+      "f1_score": 2000,
+      "brier_score": 2000,
+      "log_loss": 2000
+    },
+    "intervals": {
+      "roc_auc": {
+        "lower": 0.5834442898781134,
+        "upper": 0.7663349196017966
+      },
+      "pr_auc": {
+        "lower": 0.7947217004666371,
+        "upper": 0.8927341797251778
+      },
+      "balanced_accuracy": {
+        "lower": 0.5476886592474828,
+        "upper": 0.6823552136086223
+      },
+      "accuracy": {
+        "lower": 0.7035175879396985,
+        "upper": 0.8009950248756219
+      },
+      "sensitivity": {
+        "lower": 0.8512342342342342,
+        "upper": 0.9459459459459459
+      },
+      "specificity": {
+        "lower": 0.21568627450980393,
+        "upper": 0.47058823529411764
+      },
+      "precision": {
+        "lower": 0.7660818713450293,
+        "upper": 0.8301886792452831
+      },
+      "f1_score": {
+        "lower": 0.8115015974440895,
+        "upper": 0.8754087869346933
+      },
+      "brier_score": {
+        "lower": 0.14758675564290097,
+        "upper": 0.19926254682439976
+      },
+      "log_loss": {
+        "lower": 0.4663111944847741,
+        "upper": 0.6089748864357322
+      }
+    }
+  }
+}

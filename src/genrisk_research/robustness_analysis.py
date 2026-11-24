@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from .source_generalization import SOURCE_HOLDOUT_FOLDS, _extended_metrics
-from .uci_heart_disease import FEATURES, MODEL_NAMES, TARGET, load_uci_heart_sources, repository_root
+from .uci_heart_disease import FEATURES, MODEL_NAMES, TARGET, load_uci_heart_sources, repository_root, results_root
 
 METRICS = ("roc_auc", "balanced_accuracy", "accuracy", "sensitivity", "specificity", "precision", "f1_score", "brier_score")
 DEFAULT_RESAMPLES = 2000
@@ -209,9 +209,21 @@ def _write_report(output: Path, bootstrap: list[dict[str, Any]], random: dict[st
             item = robustness["models"][model]["metrics"][metric]
             display = lambda value: "undefined" if value is None else f"{value:.4f}"
             lines.append(f"| {model} | {metric} | {display(item['random_split_mean'])} | {display(item['mean'])} | {display(item['range'])} | {item['all_sources_worse_than_random_mean']} |")
+    ranges = {m: robustness["models"][m]["metrics"]["roc_auc"]["range"] for m in MODEL_NAMES}
+    if any(value is None for value in ranges.values()):
+        range_sentence = "The source-held-out ROC-AUC range is undefined for at least one model."
+    else:
+        narrower = min(ranges, key=ranges.get)
+        wider = max(ranges, key=ranges.get)
+        range_sentence = (
+            f"{narrower} has a smaller source-held-out ROC-AUC range ({ranges[narrower]:.4f}) than {wider} "
+            f"({ranges[wider]:.4f}) across three held-out sources, one seed and one fitted model per fold. "
+            "This is a descriptive observation, not evidence of general robustness. "
+            "Metric-specific patterns differ: discrimination, threshold classification, and calibration should not be conflated."
+        )
     lines.extend([
         "", "## Interpretation", "",
-        "Logistic Regression has a smaller source-held-out ROC-AUC range than Random Forest in this analysis. That is a descriptive consistency result, not evidence that Logistic Regression is universally more robust. Metric-specific patterns differ: discrimination, threshold classification, and calibration should not be conflated.",
+        range_sentence,
         "", "## Limitations", "",
         "The intervals are conditional on fixed fitted-model predictions and the observed held-out samples. They do not include uncertainty from model training, feature selection, hyperparameter selection, source selection, or dataset shift itself. Stratified cluster resampling preserves class representation and duplicate records, but it conditions on the observed prevalence and may not represent future-source prevalence uncertainty. No causal or clinical claim is made.",
     ])
@@ -221,8 +233,8 @@ def _write_report(output: Path, bootstrap: list[dict[str, Any]], random: dict[st
 def run_robustness_analysis(output_dir: Path | None = None, *, n_resamples: int = DEFAULT_RESAMPLES, seed: int = 2026) -> dict[str, Any]:
     """Run Phase 3 without writing to the primary or source-generalisation outputs."""
 
-    source_dir = repository_root() / "results" / "uci_heart_disease" / "source_generalization"
-    output = output_dir or repository_root() / "results" / "uci_heart_disease" / OUTPUT_SUBDIRECTORY
+    source_dir = results_root() / "source_generalization"
+    output = output_dir or results_root() / OUTPUT_SUBDIRECTORY
     output.mkdir(parents=True, exist_ok=True)
     source_metrics = pd.read_csv(source_dir / "fold_metrics.csv")
     random_metrics = pd.read_csv(source_dir / "random_split_metrics.csv")

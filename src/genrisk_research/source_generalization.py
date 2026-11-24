@@ -101,9 +101,9 @@ def run_source_generalization(
 ) -> dict[str, Any]:
     """Run source-held-out folds and the pooled random-split benchmark."""
 
-    from .uci_heart_disease import repository_root
+    from .uci_heart_disease import results_root
 
-    output = output_dir or repository_root() / "results" / "uci_heart_disease" / OUTPUT_SUBDIRECTORY
+    output = output_dir or results_root() / OUTPUT_SUBDIRECTORY
     output.mkdir(parents=True, exist_ok=True)
     seeds = tuple(int(seed) for seed in seeds)
     data = load_uci_heart_sources()

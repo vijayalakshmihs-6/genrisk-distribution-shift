@@ -5,7 +5,12 @@ Disease collection. The preserved archive is `data/raw/uci_heart_disease/heart+d
 It contains the Cleveland, Hungary, Switzerland, and Long Beach VA source
 files. The UCI documentation describes the data as a heart-disease
 classification collection with 76 original attributes, while this study uses
-the explicitly documented seven-feature representation and binary target.
+a seven-feature subset and a binary target. The subset was chosen by inspecting
+feature availability across all four sources, including Long Beach VA, without a
+pre-specified rule; see `docs/research/research_design_audit.md`.
+Zero-valued `chol` and `trestbps` are set to missing in the
+zero-as-missing scenario (`docs/research/data_correction_report.md`); the source documentation
+is silent on those zeros, so this rests on physiological validity.
 
 The archive checksum is recorded in `data/raw/uci_heart_disease/checksums.sha256`
 and was verified as:

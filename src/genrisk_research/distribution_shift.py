@@ -21,16 +21,18 @@ from .uci_heart_disease import (
     duplicate_audit,
     load_uci_heart_sources,
     repository_root,
+    results_root,
 )
 
 SOURCES = (*DEVELOPMENT_SOURCES, EXTERNAL_SOURCE)
 OUTPUT_SUBDIRECTORY = "distribution_shift"
 ANALYSIS_SENTINEL_VALUES: dict[str, tuple[float, ...]] = {
-    # The UCI documentation identifies -9 as a missing-value code. The
-    # processed sources also contain impossible zero values for measured
-    # cholesterol and resting blood pressure; those are treated as missing
-    # for this descriptive analysis only. The loader/model harmonisation is
-    # intentionally unchanged.
+    # The UCI documentation identifies -9 as a missing-value code; it does not
+    # mention zeros. The processed sources contain physiologically impossible
+    # zero cholesterol and resting blood pressure, which this analysis treats as
+    # missing (zero-as-missing scenario, justified by domain validity). The
+    # loader's "zero_as_missing" policy applies the same rule; a test checks
+    # that the two agree.
     "age": (-9.0,),
     "trestbps": (0.0, -9.0),
     "chol": (0.0, -9.0),
@@ -70,7 +72,7 @@ def _standardized_mean_difference(values_a: np.ndarray, values_b: np.ndarray) ->
 
 
 def prepare_distribution_data(data: pd.DataFrame) -> pd.DataFrame:
-    """Return an analysis copy with documented impossible sentinel values missing."""
+    """Return an analysis copy with the -9 code and impossible zeros set to missing."""
 
     prepared = data.copy(deep=True)
     for feature, sentinels in ANALYSIS_SENTINEL_VALUES.items():
@@ -332,7 +334,7 @@ def _performance_shift_context(
 ) -> None:
     """Join descriptive shift summaries to already-saved model evaluations."""
 
-    diagnostics = repository_root() / "results" / "uci_heart_disease" / "diagnostics"
+    diagnostics = results_root() / "diagnostics"
     source_performance = json.loads((diagnostics / "source_performance.json").read_text(encoding="utf-8"))
     reliability = json.loads((diagnostics / "reliability_analysis.json").read_text(encoding="utf-8"))
     prevalence_by_source = {
@@ -409,9 +411,11 @@ def _performance_shift_context(
 def run_distribution_shift_analysis(output_dir: Path | None = None) -> dict[str, Any]:
     """Execute the source-level analysis without changing source data or model outputs."""
 
-    output = output_dir or repository_root() / "results" / "uci_heart_disease" / OUTPUT_SUBDIRECTORY
+    output = output_dir or results_root() / OUTPUT_SUBDIRECTORY
     output.mkdir(parents=True, exist_ok=True)
-    data = load_uci_heart_sources()
+    # The sentinel audit must see the values as recorded; the zero_as_missing
+    # loader policy applies the same zero->missing rule, checked by a test.
+    data = load_uci_heart_sources(missing_value_policy="as_recorded")
     analysis_data = prepare_distribution_data(data)
     summaries = feature_summaries(analysis_data)
     distances = pairwise_feature_distances(analysis_data)

@@ -1,0 +1,775 @@
+{
+  "missing_value_policy": "zero_as_missing",
+  "design_a": {
+    "test_fold_overlap": {
+      "test_fold_size_mean": 143.3,
+      "unique_records_in_any_test_fold": 484,
+      "records_in_two_or_more_test_folds": 355,
+      "mean_pairwise_jaccard": 0.208116682802509,
+      "note": "Test folds overlap across seeds, so per-seed metrics are positively correlated; the SD across seeds is a dispersion of one procedure, not a confidence interval and not a sampling SE."
+    },
+    "duplicate_groups_crossing_partitions": 0,
+    "pooled_vs_excluding_switzerland": {
+      "pooled_all_three_sources": {
+        "logistic_regression": {
+          "roc_auc": {
+            "mean": 0.8608534656637395,
+            "sd_across_seeds": 0.030052541976818455,
+            "defined_runs": 10
+          },
+          "balanced_accuracy": {
+            "mean": 0.792787339990395,
+            "sd_across_seeds": 0.039073580925933486,
+            "defined_runs": 10
+          },
+          "accuracy": {
+            "mean": 0.7920405982905983,
+            "sd_across_seeds": 0.03895572133206587,
+            "defined_runs": 10
+          },
+          "sensitivity": {
+            "mean": 0.7772887550766954,
+            "sd_across_seeds": 0.06291537137927074,
+            "defined_runs": 10
+          },
+          "specificity": {
+            "mean": 0.8082859249040947,
+            "sd_across_seeds": 0.04674475269243122,
+            "defined_runs": 10
+          },
+          "precision": {
+            "mean": 0.8039310902712783,
+            "sd_across_seeds": 0.044689080683471716,
+            "defined_runs": 10
+          },
+          "f1_score": {
+            "mean": 0.7889584864568948,
+            "sd_across_seeds": 0.04104644125345135,
+            "defined_runs": 10
+          },
+          "brier_score": {
+            "mean": 0.15110521108672983,
+            "sd_across_seeds": 0.020045396330063737,
+            "defined_runs": 10
+          }
+        },
+        "random_forest": {
+          "roc_auc": {
+            "mean": 0.8517124065514821,
+            "sd_across_seeds": 0.026158405568038296,
+            "defined_runs": 10
+          },
+          "balanced_accuracy": {
+            "mean": 0.7660819932002385,
+            "sd_across_seeds": 0.02679902372219241,
+            "defined_runs": 10
+          },
+          "accuracy": {
+            "mean": 0.766215034965035,
+            "sd_across_seeds": 0.026876156574280743,
+            "defined_runs": 10
+          },
+          "sensitivity": {
+            "mean": 0.7443385714864306,
+            "sd_across_seeds": 0.049829499148099754,
+            "defined_runs": 10
+          },
+          "specificity": {
+            "mean": 0.7878254149140466,
+            "sd_across_seeds": 0.048520472552623796,
+            "defined_runs": 10
+          },
+          "precision": {
+            "mean": 0.7814598951183693,
+            "sd_across_seeds": 0.03746579353387175,
+            "defined_runs": 10
+          },
+          "f1_score": {
+            "mean": 0.7612163218546054,
+            "sd_across_seeds": 0.02972566923445207,
+            "defined_runs": 10
+          },
+          "brier_score": {
+            "mean": 0.15861286740265906,
+            "sd_across_seeds": 0.014879327851254797,
+            "defined_runs": 10
+          }
+        }
+      },
+      "excluding_switzerland": {
+        "logistic_regression": {
+          "roc_auc": {
+            "mean": 0.8455228013168474,
+            "sd_across_seeds": 0.03675229564371694,
+            "defined_runs": 10
+          },
+          "balanced_accuracy": {
+            "mean": 0.7795721785658764,
+            "sd_across_seeds": 0.04349275089222288,
+            "defined_runs": 10
+          },
+          "accuracy": {
+            "mean": 0.7827910595990569,
+            "sd_across_seeds": 0.040817224894952604,
+            "defined_runs": 10
+          },
+          "sensitivity": {
+            "mean": 0.7467658063038676,
+            "sd_across_seeds": 0.07077731355264032,
+            "defined_runs": 10
+          },
+          "specificity": {
+            "mean": 0.8123785508278853,
+            "sd_across_seeds": 0.0433798706258219,
+            "defined_runs": 10
+          },
+          "precision": {
+            "mean": 0.7560901840691826,
+            "sd_across_seeds": 0.05467971885799397,
+            "defined_runs": 10
+          },
+          "f1_score": {
+            "mean": 0.7497044445324846,
+            "sd_across_seeds": 0.04986516336444774,
+            "defined_runs": 10
+          },
+          "brier_score": {
+            "mean": 0.15873515143202516,
+            "sd_across_seeds": 0.023212859427900523,
+            "defined_runs": 10
+          }
+        },
+        "random_forest": {
+          "roc_auc": {
+            "mean": 0.8288423507182656,
+            "sd_across_seeds": 0.03285984290634107,
+            "defined_runs": 10
+          },
+          "balanced_accuracy": {
+            "mean": 0.7437179744959383,
+            "sd_across_seeds": 0.03497659045034456,
+            "defined_runs": 10
+          },
+          "accuracy": {
+            "mean": 0.7501603221976733,
+            "sd_across_seeds": 0.032044679794123086,
+            "defined_runs": 10
+          },
+          "sensitivity": {
+            "mean": 0.6903307577605424,
+            "sd_across_seeds": 0.07056779946947139,
+            "defined_runs": 10
+          },
+          "specificity": {
+            "mean": 0.7971051912313343,
+            "sd_across_seeds": 0.04218243398086187,
+            "defined_runs": 10
+          },
+          "precision": {
+            "mean": 0.7272247311742577,
+            "sd_across_seeds": 0.043396520575642264,
+            "defined_runs": 10
+          },
+          "f1_score": {
+            "mean": 0.7063892334075821,
+            "sd_across_seeds": 0.042590433065407184,
+            "defined_runs": 10
+          },
+          "brier_score": {
+            "mean": 0.16903404830645852,
+            "sd_across_seeds": 0.017132649488228707,
+            "defined_runs": 10
+          }
+        }
+      }
+    },
+    "source_specific_descriptive": {
+      "Cleveland": {
+        "logistic_regression": {
+          "median_minority_class_count_per_test_fold": 28,
+          "reliability": "not_reliable",
+          "seeds_with_both_classes": 10,
+          "descriptive_summary": {
+            "roc_auc": {
+              "mean": 0.8713733465892386,
+              "sd_across_seeds": 0.032298148075403196,
+              "defined_runs": 10
+            },
+            "balanced_accuracy": {
+              "mean": 0.7957908424293174,
+              "sd_across_seeds": 0.04412152240319746,
+              "defined_runs": 10
+            },
+            "accuracy": {
+              "mean": 0.7949914807952468,
+              "sd_across_seeds": 0.04425728854719599,
+              "defined_runs": 10
+            },
+            "sensitivity": {
+              "mean": 0.7610511672287256,
+              "sd_across_seeds": 0.06916688121286138,
+              "defined_runs": 10
+            },
+            "specificity": {
+              "mean": 0.8305305176299091,
+              "sd_across_seeds": 0.04971034756185536,
+              "defined_runs": 10
+            },
+            "precision": {
+              "mean": 0.8122249990770569,
+              "sd_across_seeds": 0.05118839123503584,
+              "defined_runs": 10
+            },
+            "f1_score": {
+              "mean": 0.783700610691243,
+              "sd_across_seeds": 0.04544394373645433,
+              "defined_runs": 10
+            },
+            "brier_score": {
+              "mean": 0.14369583219114757,
+              "sd_across_seeds": 0.020670283676946382,
+              "defined_runs": 10
+            }
+          }
+        },
+        "random_forest": {
+          "median_minority_class_count_per_test_fold": 28,
+          "reliability": "not_reliable",
+          "seeds_with_both_classes": 10,
+          "descriptive_summary": {
+            "roc_auc": {
+              "mean": 0.8267042016715644,
+              "sd_across_seeds": 0.03180453505187428,
+              "defined_runs": 10
+            },
+            "balanced_accuracy": {
+              "mean": 0.7315179171919872,
+              "sd_across_seeds": 0.034914281640416565,
+              "defined_runs": 10
+            },
+            "accuracy": {
+              "mean": 0.7306466129853166,
+              "sd_across_seeds": 0.03449445517942291,
+              "defined_runs": 10
+            },
+            "sensitivity": {
+              "mean": 0.6697558184873257,
+              "sd_across_seeds": 0.07500268573508738,
+              "defined_runs": 10
+            },
+            "specificity": {
+              "mean": 0.7932800158966486,
+              "sd_across_seeds": 0.042239668240795274,
+              "defined_runs": 10
+            },
+            "precision": {
+              "mean": 0.7562418354314906,
+              "sd_across_seeds": 0.04632539168604895,
+              "defined_runs": 10
+            },
+            "f1_score": {
+              "mean": 0.7072992667400226,
+              "sd_across_seeds": 0.038828907652733634,
+              "defined_runs": 10
+            },
+            "brier_score": {
+              "mean": 0.17054216886337809,
+              "sd_across_seeds": 0.01595054249952703,
+              "defined_runs": 10
+            }
+          }
+        }
+      },
+      "Hungary": {
+        "logistic_regression": {
+          "median_minority_class_count_per_test_fold": 24,
+          "reliability": "not_reliable",
+          "seeds_with_both_classes": 10,
+          "descriptive_summary": {
+            "roc_auc": {
+              "mean": 0.8260335874190197,
+              "sd_across_seeds": 0.05402361386182508,
+              "defined_runs": 10
+            },
+            "balanced_accuracy": {
+              "mean": 0.7621169222393966,
+              "sd_across_seeds": 0.056307296662063355,
+              "defined_runs": 10
+            },
+            "accuracy": {
+              "mean": 0.7718353275909462,
+              "sd_across_seeds": 0.0471640934310456,
+              "defined_runs": 10
+            },
+            "sensitivity": {
+              "mean": 0.7259829997588618,
+              "sd_across_seeds": 0.0959059679537024,
+              "defined_runs": 10
+            },
+            "specificity": {
+              "mean": 0.7982508447199315,
+              "sd_across_seeds": 0.048302677341023795,
+              "defined_runs": 10
+            },
+            "precision": {
+              "mean": 0.6902513767205212,
+              "sd_across_seeds": 0.09438269506790112,
+              "defined_runs": 10
+            },
+            "f1_score": {
+              "mean": 0.7056655327925092,
+              "sd_across_seeds": 0.08466763530868979,
+              "defined_runs": 10
+            },
+            "brier_score": {
+              "mean": 0.17289631805608835,
+              "sd_across_seeds": 0.034405508836351684,
+              "defined_runs": 10
+            }
+          }
+        },
+        "random_forest": {
+          "median_minority_class_count_per_test_fold": 24,
+          "reliability": "not_reliable",
+          "seeds_with_both_classes": 10,
+          "descriptive_summary": {
+            "roc_auc": {
+              "mean": 0.827092629371353,
+              "sd_across_seeds": 0.046471895034680855,
+              "defined_runs": 10
+            },
+            "balanced_accuracy": {
+              "mean": 0.7580452900815576,
+              "sd_across_seeds": 0.04745277075897848,
+              "defined_runs": 10
+            },
+            "accuracy": {
+              "mean": 0.7695670558400808,
+              "sd_across_seeds": 0.04238235760319684,
+              "defined_runs": 10
+            },
+            "sensitivity": {
+              "mean": 0.7156394582429065,
+              "sd_across_seeds": 0.0824870188926795,
+              "defined_runs": 10
+            },
+            "specificity": {
+              "mean": 0.8004511219202086,
+              "sd_across_seeds": 0.04997173596802551,
+              "defined_runs": 10
+            },
+            "precision": {
+              "mean": 0.6922759753663275,
+              "sd_across_seeds": 0.0833168690406303,
+              "defined_runs": 10
+            },
+            "f1_score": {
+              "mean": 0.7018417549362277,
+              "sd_across_seeds": 0.07282188009599769,
+              "defined_runs": 10
+            },
+            "brier_score": {
+              "mean": 0.166957497833303,
+              "sd_across_seeds": 0.025926595778207367,
+              "defined_runs": 10
+            }
+          }
+        }
+      },
+      "Switzerland": {
+        "logistic_regression": {
+          "median_minority_class_count_per_test_fold": 1,
+          "reliability": "not_reliable",
+          "seeds_with_both_classes": 7,
+          "descriptive_summary": {
+            "roc_auc": {
+              "mean": 0.8803884711779448,
+              "sd_across_seeds": 0.14355818021218703,
+              "defined_runs": 7
+            },
+            "balanced_accuracy": {
+              "mean": 0.7293009308986754,
+              "sd_across_seeds": 0.2389971079848324,
+              "defined_runs": 7
+            },
+            "accuracy": {
+              "mean": 0.8594892502455528,
+              "sd_across_seeds": 0.08861902909879156,
+              "defined_runs": 7
+            },
+            "sensitivity": {
+              "mean": 0.8871732903687789,
+              "sd_across_seeds": 0.06865640126698715,
+              "defined_runs": 7
+            },
+            "specificity": {
+              "mean": 0.5714285714285714,
+              "sd_across_seeds": 0.4498677054212186,
+              "defined_runs": 7
+            },
+            "precision": {
+              "mean": 0.9549886621315192,
+              "sd_across_seeds": 0.052052671570668535,
+              "defined_runs": 7
+            },
+            "f1_score": {
+              "mean": 0.9188426806335593,
+              "sd_across_seeds": 0.052028760419185645,
+              "defined_runs": 7
+            },
+            "brier_score": {
+              "mean": 0.09615731939516471,
+              "sd_across_seeds": 0.030159513758237003,
+              "defined_runs": 7
+            }
+          }
+        },
+        "random_forest": {
+          "median_minority_class_count_per_test_fold": 1,
+          "reliability": "not_reliable",
+          "seeds_with_both_classes": 7,
+          "descriptive_summary": {
+            "roc_auc": {
+              "mean": 0.8184434300035804,
+              "sd_across_seeds": 0.13486288992512763,
+              "defined_runs": 7
+            },
+            "balanced_accuracy": {
+              "mean": 0.519795023272467,
+              "sd_across_seeds": 0.17691994394962066,
+              "defined_runs": 7
+            },
+            "accuracy": {
+              "mean": 0.8394835206809995,
+              "sd_across_seeds": 0.059325261336071446,
+              "defined_runs": 7
+            },
+            "sensitivity": {
+              "mean": 0.8967329036877908,
+              "sd_across_seeds": 0.05898061994890586,
+              "defined_runs": 7
+            },
+            "specificity": {
+              "mean": 0.14285714285714285,
+              "sd_across_seeds": 0.37796447300922725,
+              "defined_runs": 7
+            },
+            "precision": {
+              "mean": 0.9260338345864663,
+              "sd_across_seeds": 0.04361163692242162,
+              "defined_runs": 7
+            },
+            "f1_score": {
+              "mean": 0.9097751972653624,
+              "sd_across_seeds": 0.03457391427898579,
+              "defined_runs": 7
+            },
+            "brier_score": {
+              "mean": 0.09435529019688683,
+              "sd_across_seeds": 0.02805096680120834,
+              "defined_runs": 7
+            }
+          }
+        }
+      }
+    },
+    "switzerland_note": "Switzerland has 123 records of which 8 are non-events; per-fold test sets contain at most ~2 non-events. Its specificity, balanced accuracy and ROC-AUC are not reliable performance estimates and are reported descriptively only."
+  },
+  "design_a_calibration": {
+    "logistic_regression": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "intercept": 0.2487161736739755,
+          "slope": 1.077225796462173,
+          "slope_model_intercept": 0.2595291240775272,
+          "brier": 0.13466939772859768,
+          "brier_constant_train_prevalence": 0.250551667424334
+        },
+        {
+          "seed": 1,
+          "intercept": 0.021974395352426793,
+          "slope": 0.7995989668988737,
+          "slope_model_intercept": 0.04814245289970806,
+          "brier": 0.16230442567200698,
+          "brier_constant_train_prevalence": 0.25033372473817733
+        },
+        {
+          "seed": 2,
+          "intercept": 0.0651004811594099,
+          "slope": 0.8758104350733114,
+          "slope_model_intercept": 0.0564982525793049,
+          "brier": 0.1522721799640249,
+          "brier_constant_train_prevalence": 0.2504340277777778
+        },
+        {
+          "seed": 3,
+          "intercept": 0.08658437392284118,
+          "slope": 0.6295727503879816,
+          "slope_model_intercept": 0.05643625560908926,
+          "brier": 0.18925269322317462,
+          "brier_constant_train_prevalence": 0.25000681070894254
+        },
+        {
+          "seed": 4,
+          "intercept": -0.18228582502099536,
+          "slope": 1.3687076604059631,
+          "slope_model_intercept": -0.30033225701610655,
+          "brier": 0.11383017247922643,
+          "brier_constant_train_prevalence": 0.25006129638048147
+        },
+        {
+          "seed": 5,
+          "intercept": -0.07369138411617102,
+          "slope": 1.011900715622629,
+          "slope_model_intercept": -0.07409995045093591,
+          "brier": 0.1355378240374414,
+          "brier_constant_train_prevalence": 0.2506781684027778
+        },
+        {
+          "seed": 6,
+          "intercept": 0.6217068000126504,
+          "slope": 0.9292114798601117,
+          "slope_model_intercept": 0.5848255849126807,
+          "brier": 0.1513676369922888,
+          "brier_constant_train_prevalence": 0.25115100981126476
+        },
+        {
+          "seed": 7,
+          "intercept": 0.23434839340344688,
+          "slope": 0.820280719751265,
+          "slope_model_intercept": 0.1957044869316677,
+          "brier": 0.15580110656855659,
+          "brier_constant_train_prevalence": 0.25006129638048147
+        },
+        {
+          "seed": 8,
+          "intercept": 0.355208223011409,
+          "slope": 0.8947854238299202,
+          "slope_model_intercept": 0.3273496714321188,
+          "brier": 0.15526862849607356,
+          "brier_constant_train_prevalence": 0.25024414062499994
+        },
+        {
+          "seed": 9,
+          "intercept": 0.056761469823713856,
+          "slope": 0.794354114477728,
+          "slope_model_intercept": 0.04545127596341713,
+          "brier": 0.16074804570590728,
+          "brier_constant_train_prevalence": 0.25006129638048147
+        }
+      ],
+      "mean_intercept": 0.1434423101222707,
+      "mean_slope": 0.9201448062769956,
+      "mean_brier": 0.15110521108672983,
+      "mean_brier_constant_train_prevalence": 0.25035834386297184,
+      "note": "Seed-level values from overlapping folds; descriptive only, no interval claimed."
+    },
+    "random_forest": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "intercept": 0.3352616588662008,
+          "slope": 0.9071774134008993,
+          "slope_model_intercept": 0.3152634102894639,
+          "brier": 0.15044817404817407,
+          "brier_constant_train_prevalence": 0.250551667424334
+        },
+        {
+          "seed": 1,
+          "intercept": 0.15566177681794136,
+          "slope": 0.794018824782216,
+          "slope_model_intercept": 0.14600492430149614,
+          "brier": 0.15527241647241646,
+          "brier_constant_train_prevalence": 0.25033372473817733
+        },
+        {
+          "seed": 2,
+          "intercept": 0.09236899082045183,
+          "slope": 0.9865929724310509,
+          "slope_model_intercept": 0.08985707673968285,
+          "brier": 0.15218734567901235,
+          "brier_constant_train_prevalence": 0.2504340277777778
+        },
+        {
+          "seed": 3,
+          "intercept": 0.07653067300599103,
+          "slope": 0.6209059462325048,
+          "slope_model_intercept": 0.061504677582822874,
+          "brier": 0.18669891219891221,
+          "brier_constant_train_prevalence": 0.25000681070894254
+        },
+        {
+          "seed": 4,
+          "intercept": -0.2673087738755,
+          "slope": 1.1298706227335282,
+          "slope_model_intercept": -0.2973603811181341,
+          "brier": 0.1352109557109557,
+          "brier_constant_train_prevalence": 0.25006129638048147
+        },
+        {
+          "seed": 5,
+          "intercept": 0.05452544769859697,
+          "slope": 0.9059483762960623,
+          "slope_model_intercept": 0.044345122905660714,
+          "brier": 0.14958873456790123,
+          "brier_constant_train_prevalence": 0.2506781684027778
+        },
+        {
+          "seed": 6,
+          "intercept": 0.4722691230266551,
+          "slope": 0.7575419906221434,
+          "slope_model_intercept": 0.4034010864129428,
+          "brier": 0.15244576534576534,
+          "brier_constant_train_prevalence": 0.25115100981126476
+        },
+        {
+          "seed": 7,
+          "intercept": 0.2477002142326088,
+          "slope": 0.7333522260995213,
+          "slope_model_intercept": 0.17390337803445075,
+          "brier": 0.17336728826728826,
+          "brier_constant_train_prevalence": 0.25006129638048147
+        },
+        {
+          "seed": 8,
+          "intercept": 0.4059214418160363,
+          "slope": 0.8924890470541416,
+          "slope_model_intercept": 0.3681373139467054,
+          "brier": 0.15816797839506172,
+          "brier_constant_train_prevalence": 0.25024414062499994
+        },
+        {
+          "seed": 9,
+          "intercept": 0.14569361139572373,
+          "slope": 0.7080632938799251,
+          "slope_model_intercept": 0.11475300774688527,
+          "brier": 0.17274110334110337,
+          "brier_constant_train_prevalence": 0.25006129638048147
+        }
+      ],
+      "mean_intercept": 0.17186241638047062,
+      "mean_slope": 0.8435960713531993,
+      "mean_brier": 0.15861286740265906,
+      "mean_brier_constant_train_prevalence": 0.25035834386297184,
+      "note": "Seed-level values from overlapping folds; descriptive only, no interval claimed."
+    }
+  },
+  "design_b": {
+    "scope": "Long Beach VA only; conditional on one fitted LR and one fitted RF (seed 42); test-sample uncertainty only",
+    "n_records": 200,
+    "class_counts": {
+      "0": 51,
+      "1": 149
+    },
+    "development_prevalence": 0.5,
+    "oracle_heldout_prevalence": 0.745,
+    "oracle_note": "Uses the held-out labels; a reference benchmark, not a deployable baseline.",
+    "per_model": {
+      "logistic_regression": {
+        "metrics": {
+          "record_count": 200,
+          "class_counts": {
+            "0": 51,
+            "1": 149
+          },
+          "roc_auc": 0.6883800500065798,
+          "pr_auc": 0.8262991371632391,
+          "balanced_accuracy": 0.6090933017502302,
+          "accuracy": 0.725,
+          "sensitivity": 0.8456375838926175,
+          "specificity": 0.37254901960784315,
+          "precision": 0.7974683544303798,
+          "f1_score": 0.8208469055374593,
+          "brier_score": 0.17739013781705432,
+          "log_loss": 0.546688423828574
+        },
+        "calibration": {
+          "intercept": 0.17980824532413295,
+          "slope": 0.5533685580245733,
+          "slope_model_intercept": 0.5143273622804554
+        },
+        "brier_constant_development_prevalence": 0.25,
+        "brier_constant_oracle_heldout_prevalence": 0.18997499999999998,
+        "brier_skill_vs_development_constant": 0.29043944873178273
+      },
+      "random_forest": {
+        "metrics": {
+          "record_count": 200,
+          "class_counts": {
+            "0": 51,
+            "1": 149
+          },
+          "roc_auc": 0.684695354651928,
+          "pr_auc": 0.847427320104041,
+          "balanced_accuracy": 0.616331096196868,
+          "accuracy": 0.755,
+          "sensitivity": 0.8993288590604027,
+          "specificity": 0.3333333333333333,
+          "precision": 0.7976190476190477,
+          "f1_score": 0.8454258675078864,
+          "brier_score": 0.17199833333333336,
+          "log_loss": 0.5311459019183278
+        },
+        "calibration": {
+          "intercept": 0.139137234005649,
+          "slope": 0.601396268833904,
+          "slope_model_intercept": 0.4484362640727157
+        },
+        "brier_constant_development_prevalence": 0.25,
+        "brier_constant_oracle_heldout_prevalence": 0.18997499999999998,
+        "brier_skill_vs_development_constant": 0.31200666666666654
+      }
+    },
+    "paired_differences_lr_minus_rf": {
+      "auc_diff": {
+        "observed": 0.003684695354651768,
+        "lower": -0.048825141465982366,
+        "upper": 0.05829532157502932,
+        "valid_resamples": 2000
+      },
+      "brier_diff": {
+        "observed": 0.005391804483720952,
+        "lower": -0.00997870959502294,
+        "upper": 0.021231014380554424,
+        "valid_resamples": 2000
+      },
+      "bal_acc_diff": {
+        "observed": -0.007237794446637746,
+        "lower": -0.056471838399789594,
+        "upper": 0.04178555899958387,
+        "valid_resamples": 2000
+      }
+    },
+    "calibration_bootstrap_intervals": {
+      "lr_cal_intercept": {
+        "lower": -0.042973886416486674,
+        "upper": 0.40462953000065216,
+        "valid_resamples": 2000
+      },
+      "lr_cal_slope": {
+        "lower": 0.29436134306471157,
+        "upper": 0.8331619806392901,
+        "valid_resamples": 2000
+      },
+      "rf_cal_intercept": {
+        "lower": -0.05510617825705909,
+        "upper": 0.32841916073841076,
+        "valid_resamples": 2000
+      },
+      "rf_cal_slope": {
+        "lower": 0.34305180332177965,
+        "upper": 0.9260677479217762,
+        "valid_resamples": 2000
+      }
+    },
+    "resamples_requested": 2000,
+    "seed": 2026,
+    "limitations": [
+      "Intervals do not include training-set, model-selection or between-hospital variability.",
+      "Calibration slope with ~200 patients (about 150 events) is imprecise; intervals are descriptive.",
+      "A paired bootstrap that excludes zero for a single hospital does not show the models differ elsewhere."
+    ]
+  },
+  "duplicate_groups_shared_between_development_and_external": 0
+}

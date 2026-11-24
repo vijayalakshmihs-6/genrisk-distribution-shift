@@ -23,12 +23,15 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
+    accuracy_score,
     average_precision_score,
     balanced_accuracy_score,
     brier_score_loss,
     confusion_matrix,
+    f1_score,
     log_loss,
     precision_recall_curve,
+    precision_score,
     roc_curve,
     roc_auc_score,
 )
@@ -55,9 +58,24 @@ SOURCE_FILES = {
 DEFAULT_SEEDS = tuple(range(10))
 MODEL_NAMES = ("logistic_regression", "random_forest")
 METRIC_NAMES = (
-    "roc_auc", "pr_auc", "balanced_accuracy", "sensitivity",
-    "specificity", "brier_score", "log_loss",
+    "roc_auc", "pr_auc", "balanced_accuracy", "accuracy", "sensitivity",
+    "specificity", "precision", "f1_score", "brier_score", "log_loss",
 )
+# Missing-value representation. The UCI documentation (heart-disease.names,
+# item 9) distinguishes missing values with -9; the processed files write
+# these as "?". It says nothing about zeros. Resting blood pressure and serum
+# cholesterol of exactly 0 are physiologically impossible in a living patient
+# and occur in whole blocks of records (every Switzerland cholesterol value), so
+# the "zero_as_missing" policy treats them as missing. This is a scenario rooted
+# in domain validity, not a documented source convention; see
+# docs/research/data_correction_report.md. "as_recorded" keeps the zeros and
+# reproduces the representation used by the original experiments.
+MISSING_VALUE_POLICIES = ("zero_as_missing", "as_recorded")
+DEFAULT_MISSING_VALUE_POLICY = "zero_as_missing"
+INVALID_ZERO_FEATURES = ("trestbps", "chol")
+ORIGINAL_RESULTS_DIRNAME = "uci_heart_disease"
+ZERO_AS_MISSING_RESULTS_DIRNAME = "uci_heart_disease_zero_as_missing"
+AS_RECORDED_RERUN_DIRNAME = "uci_heart_disease_as_recorded_rerun"
 PREPROCESSING_CONFIGURATION = {
     "missing_numeric": "median_fit_on_training_only",
     "missing_categorical": "most_frequent_fit_on_training_only",
@@ -76,6 +94,21 @@ def raw_data_root() -> Path:
     return repository_root() / "data" / "raw" / "uci_heart_disease" / "extracted"
 
 
+def original_results_root() -> Path:
+    """Preserved results of the original (as-recorded) study. Read-only; never a default output."""
+
+    return repository_root() / "results" / ORIGINAL_RESULTS_DIRNAME
+
+
+def results_root(missing_value_policy: str = DEFAULT_MISSING_VALUE_POLICY) -> Path:
+    """Default output root for a policy. The original results are never a default."""
+
+    if missing_value_policy not in MISSING_VALUE_POLICIES:
+        raise ValueError(f"missing_value_policy must be one of {MISSING_VALUE_POLICIES}")
+    dirname = ZERO_AS_MISSING_RESULTS_DIRNAME if missing_value_policy == "zero_as_missing" else AS_RECORDED_RERUN_DIRNAME
+    return repository_root() / "results" / dirname
+
+
 def _canonical_value(value: Any) -> str:
     if pd.isna(value):
         return "<MISSING>"
@@ -89,9 +122,25 @@ def _record_key(row: pd.Series) -> str:
     return hashlib.sha256("|".join(values).encode("utf-8")).hexdigest()
 
 
-def load_uci_heart_sources(data_root: Path | None = None) -> pd.DataFrame:
-    """Load the four processed UCI source files with explicit source labels."""
+def load_uci_heart_sources(
+    data_root: Path | None = None,
+    *,
+    missing_value_policy: str = DEFAULT_MISSING_VALUE_POLICY,
+) -> pd.DataFrame:
+    """Load the four processed UCI source files with explicit source labels.
 
+    ``missing_value_policy="zero_as_missing"`` (default) recodes zero resting
+    blood pressure and serum cholesterol values to missing. ``"as_recorded"``
+    keeps them as recorded, which reproduces the original experiments. Raw files
+    are never modified and no other value is changed by either policy.
+
+    ``duplicate_group`` is always derived from the as-recorded raw feature values
+    and target, before any recoding, so group identity (and therefore every
+    grouped split) is identical under both policies.
+    """
+
+    if missing_value_policy not in MISSING_VALUE_POLICIES:
+        raise ValueError(f"missing_value_policy must be one of {MISSING_VALUE_POLICIES}")
     root = data_root or raw_data_root()
     frames: list[pd.DataFrame] = []
     for source, filename in SOURCE_FILES.items():
@@ -117,7 +166,10 @@ def load_uci_heart_sources(data_root: Path | None = None) -> pd.DataFrame:
     if not data[TARGET].dropna().isin([0, 1, 2, 3, 4]).all():
         raise ValueError("target contains values outside the documented 0-4 coding")
     data[TARGET] = (data[TARGET] > 0).astype(int)
-    data["duplicate_group"] = data.apply(_record_key, axis=1)
+    data["duplicate_group"] = data.apply(_record_key, axis=1)  # as-recorded, before recoding
+    if missing_value_policy == "zero_as_missing":
+        for feature in INVALID_ZERO_FEATURES:
+            data.loc[data[feature].eq(0), feature] = np.nan
     return data
 
 
@@ -231,14 +283,21 @@ def classification_metrics(
     matrix = confusion_matrix(y, predictions, labels=[0, 1])
     tn, fp, fn, tp = matrix.ravel()
     both_classes = set(y) == {0, 1}
+    predicted_positive = int(predictions.sum())
+    actual_positive = int(y.sum())
     metrics: dict[str, Any] = {
         "record_count": int(len(y)),
         "class_counts": {str(label): int((y == label).sum()) for label in (0, 1)},
         "roc_auc": float(roc_auc_score(y, probabilities_array)) if both_classes else None,
         "pr_auc": float(average_precision_score(y, probabilities_array)) if both_classes else None,
         "balanced_accuracy": float(balanced_accuracy_score(y, predictions)) if both_classes else None,
+        "accuracy": float(accuracy_score(y, predictions)),
         "sensitivity": float(tp / (tp + fn)) if tp + fn else None,
         "specificity": float(tn / (tn + fp)) if tn + fp else None,
+        # Precision is undefined without predicted positives; F1 additionally
+        # needs at least one actual positive. Neither is replaced by zero.
+        "precision": float(precision_score(y, predictions, zero_division=0)) if predicted_positive else None,
+        "f1_score": float(f1_score(y, predictions, zero_division=0)) if actual_positive and predicted_positive else None,
         "brier_score": float(brier_score_loss(y, probabilities_array)),
         "log_loss": float(log_loss(y, probabilities_array, labels=[0, 1])),
     }
@@ -290,28 +349,32 @@ def stratified_group_bootstrap_ci(
         except ValueError:
             invalid += 1
             continue
-        if any(metrics[name] is None for name in METRIC_NAMES):
-            invalid += 1
-            continue
         valid += 1
         for name in METRIC_NAMES:
             value = metrics[name]
-            assert value is not None
-            samples[name].append(value)
+            if value is not None:
+                samples[name].append(value)
 
     if valid == 0:
         raise ValueError("no valid bootstrap resamples were produced")
+    # Validity is counted per metric: a resample in which precision or F1 is
+    # undefined (no predicted positives) is dropped for that metric only.
     return {
         "resamples_requested": int(n_resamples),
         "resamples_valid": valid,
         "invalid_resamples": invalid,
         "confidence_level": 0.95,
+        "metric_valid_resamples": {name: len(samples[name]) for name in METRIC_NAMES},
         "intervals": {
-            name: {
-                "lower": float(np.percentile(values, 2.5)),
-                "upper": float(np.percentile(values, 97.5)),
-            }
-            for name, values in samples.items()
+            name: (
+                {
+                    "lower": float(np.percentile(samples[name], 2.5)),
+                    "upper": float(np.percentile(samples[name], 97.5)),
+                }
+                if samples[name]
+                else {"lower": None, "upper": None}
+            )
+            for name in METRIC_NAMES
         },
     }
 
@@ -376,7 +439,7 @@ def _checksum_manifest() -> dict[str, str]:
 
 
 def _package_versions() -> dict[str, str]:
-    packages = ("numpy", "pandas", "scikit-learn")
+    packages = ("numpy", "pandas", "scikit-learn", "scipy")
     return {package: package_version(package) for package in packages}
 
 
@@ -485,11 +548,11 @@ def _write_research_report(output: Path, metrics: dict[str, Any], metadata: dict
         "",
         "## Dataset and source description",
         "",
-        f"The study used {metadata['source_row_counts']} records from the verified UCI Heart Disease archive. Features were {', '.join(FEATURES)}. The target was mapped as 0 versus 1–4. No records were excluded.",
+        f"The run used {metadata['source_row_counts']} records from the verified UCI Heart Disease archive. Features were {', '.join(FEATURES)}. The target was mapped as 0 versus 1–4. No records were excluded.",
         "",
         "## Data quality and missingness",
         "",
-        f"Missingness and class distributions are recorded in `dataset_quality_report.json`. The duplicate audit found {metadata['duplicate_audit']['duplicate_group_count']} duplicate groups affecting {metadata['duplicate_audit']['duplicate_record_count']} records. Duplicate groups were kept intact for splitting and clustered bootstrap.",
+        f"Missingness and class distributions are recorded in `dataset_quality_report.json`. The duplicate audit found {metadata['duplicate_audit']['duplicate_group_count']} duplicate groups affecting {metadata['duplicate_audit']['duplicate_record_count']} records. Duplicate groups were kept intact for splitting and clustered bootstrap. Missing-value policy: `{metadata['missing_value_policy']}` (recoding: {metadata['missing_value_recoding'] or 'none; zeros kept as recorded'}).",
         "",
         "## Experimental methodology",
         "",
@@ -596,14 +659,21 @@ def run_study(
     output_dir: Path | None = None,
     seeds: Iterable[int] = DEFAULT_SEEDS,
     bootstrap_resamples: int = 2000,
+    missing_value_policy: str = DEFAULT_MISSING_VALUE_POLICY,
 ) -> dict[str, Any]:
-    """Run both approved experiments and write reproducible result artifacts."""
+    """Run both approved experiments and write reproducible result artifacts.
+
+    Output defaults to the policy's own results root so the original results in
+    ``results/uci_heart_disease`` are never overwritten by accident.
+    """
 
     seeds = tuple(int(seed) for seed in seeds)
-    data = load_uci_heart_sources()
+    data = load_uci_heart_sources(missing_value_policy=missing_value_policy)
     development = development_data(data)
     external = external_data(data)
-    output = output_dir or repository_root() / "results" / "uci_heart_disease"
+    output = output_dir or results_root(missing_value_policy)
+    if output.resolve() == original_results_root().resolve():
+        raise ValueError("refusing to write into the preserved original results directory")
     output.mkdir(parents=True, exist_ok=True)
     quality = dataset_quality_report(data)
     splits = repeated_group_stratified_splits(development, seeds)
@@ -623,6 +693,14 @@ def run_study(
             "test_record_count": int(len(test)),
             "train_class_counts": {str(label): int((train[TARGET] == label).sum()) for label in (0, 1)},
             "test_class_counts": {str(label): int((test[TARGET] == label).sum()) for label in (0, 1)},
+            "train_source_counts": {str(k): int(v) for k, v in train["source"].value_counts().items()},
+            "test_source_counts": {str(k): int(v) for k, v in test["source"].value_counts().items()},
+            "test_source_class_counts": {
+                str(src): {str(label): int((grp[TARGET] == label).sum()) for label in (0, 1)}
+                for src, grp in test.groupby("source")
+            },
+            "train_prevalence": float(train[TARGET].mean()),
+            "test_prevalence": float(test[TARGET].mean()),
             "duplicate_groups_overlap": int(
                 len(set(train["duplicate_group"]) & set(test["duplicate_group"]))
             ),
@@ -657,7 +735,7 @@ def run_study(
 
     predictions = pd.concat(prediction_frames, ignore_index=True)
     predictions.to_csv(output / "predictions.csv", index=False)
-    experiment_a_summary: dict[str, dict[str, float]] = {}
+    experiment_a_summary: dict[str, dict[str, Any]] = {}
     for model_name in MODEL_NAMES:
         model_runs = [run for run in experiment_a if run["model"] == model_name]
         for metric_name in METRIC_NAMES:
@@ -665,8 +743,12 @@ def run_study(
                 [run[metric_name] for run in model_runs if run[metric_name] is not None],
                 dtype=float,
             )
-            experiment_a_summary.setdefault(model_name, {})[f"{metric_name}_mean"] = float(values.mean())
-            experiment_a_summary[model_name][f"{metric_name}_std"] = float(values.std(ddof=1))
+            summary_row = experiment_a_summary.setdefault(model_name, {})
+            summary_row[f"{metric_name}_mean"] = float(values.mean()) if len(values) else None
+            # Dispersion of one fixed model family over overlapping hold-out
+            # folds; it is NOT a confidence interval.
+            summary_row[f"{metric_name}_std"] = float(values.std(ddof=1)) if len(values) > 1 else None
+            summary_row[f"{metric_name}_defined_runs"] = int(len(values))
     metrics_payload = {
         "experiment_a": experiment_a,
         "experiment_a_summary": experiment_a_summary,
@@ -686,6 +768,12 @@ def run_study(
         "development_sources": list(DEVELOPMENT_SOURCES),
         "external_source": EXTERNAL_SOURCE,
         "seeds": [int(seed) for seed in seeds],
+        "missing_value_policy": missing_value_policy,
+        "missing_value_recoding": (
+            {feature: "0 -> missing (physiologically impossible); other values unchanged" for feature in INVALID_ZERO_FEATURES}
+            if missing_value_policy == "zero_as_missing"
+            else {}
+        ),
         "bootstrap_resamples": int(bootstrap_resamples),
         "duplicate_audit": duplicate_audit(data),
         "source_row_counts": data.groupby("source").size().astype(int).to_dict(),

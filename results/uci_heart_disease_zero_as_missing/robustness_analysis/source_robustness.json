@@ -1,0 +1,253 @@
+{
+  "interpretation": "Source-level descriptive variation; no significance claims are made.",
+  "models": {
+    "logistic_regression": {
+      "metrics": {
+        "roc_auc": {
+          "source_values": {
+            "Cleveland": 0.8478241796806456,
+            "Hungary": 0.8437374548374147,
+            "Switzerland": 0.817391304347826
+          },
+          "mean": 0.8363176462886287,
+          "standard_deviation": 0.016517570778755934,
+          "median": 0.8437374548374147,
+          "range": 0.030432875332819576,
+          "random_split_mean": 0.8608534656637395,
+          "random_minus_source_mean": 0.024535819375110846,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": true
+        },
+        "balanced_accuracy": {
+          "source_values": {
+            "Cleveland": 0.7770222846113353,
+            "Hungary": 0.7797069450020073,
+            "Switzerland": 0.7168478260869565
+          },
+          "mean": 0.7578590185667663,
+          "standard_deviation": 0.035542091691617136,
+          "median": 0.7770222846113353,
+          "range": 0.0628591189150508,
+          "random_split_mean": 0.792787339990395,
+          "random_minus_source_mean": 0.03492832142362867,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": true
+        },
+        "accuracy": {
+          "source_values": {
+            "Cleveland": 0.7722772277227723,
+            "Hungary": 0.7551020408163265,
+            "Switzerland": 0.7967479674796748
+          },
+          "mean": 0.7747090786729246,
+          "standard_deviation": 0.020929195545817424,
+          "median": 0.7722772277227723,
+          "range": 0.04164592666334832,
+          "random_split_mean": 0.7920405982905983,
+          "random_minus_source_mean": 0.017331519617673652,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": false
+        },
+        "sensitivity": {
+          "source_values": {
+            "Cleveland": 0.8345323741007195,
+            "Hungary": 0.8679245283018868,
+            "Switzerland": 0.808695652173913
+          },
+          "mean": 0.8370508515255063,
+          "standard_deviation": 0.029694645784216503,
+          "median": 0.8345323741007195,
+          "range": 0.059228876127973784,
+          "random_split_mean": 0.7772887550766955,
+          "random_minus_source_mean": -0.05976209644881081,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": false
+        },
+        "specificity": {
+          "source_values": {
+            "Cleveland": 0.7195121951219512,
+            "Hungary": 0.6914893617021277,
+            "Switzerland": 0.625
+          },
+          "mean": 0.6786671856080263,
+          "standard_deviation": 0.04854322719529011,
+          "median": 0.6914893617021277,
+          "range": 0.09451219512195119,
+          "random_split_mean": 0.8082859249040947,
+          "random_minus_source_mean": 0.12961873929606837,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": true
+        },
+        "precision": {
+          "source_values": {
+            "Cleveland": 0.7160493827160493,
+            "Hungary": 0.6133333333333333,
+            "Switzerland": 0.96875
+          },
+          "mean": 0.7660442386831275,
+          "standard_deviation": 0.18290671380101878,
+          "median": 0.7160493827160493,
+          "range": 0.3554166666666667,
+          "random_split_mean": 0.8039310902712783,
+          "random_minus_source_mean": 0.03788685158815075,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": false
+        },
+        "f1_score": {
+          "source_values": {
+            "Cleveland": 0.770764119601329,
+            "Hungary": 0.71875,
+            "Switzerland": 0.8815165876777251
+          },
+          "mean": 0.7903435690930181,
+          "standard_deviation": 0.0831309608260415,
+          "median": 0.770764119601329,
+          "range": 0.16276658767772512,
+          "random_split_mean": 0.7889584864568948,
+          "random_minus_source_mean": -0.0013850826361232471,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": false
+        },
+        "brier_score": {
+          "source_values": {
+            "Cleveland": 0.1589537611578089,
+            "Hungary": 0.1971213408820755,
+            "Switzerland": 0.1427582645627818
+          },
+          "mean": 0.1662777888675554,
+          "standard_deviation": 0.027911772662161553,
+          "median": 0.1589537611578089,
+          "range": 0.05436307631929371,
+          "random_split_mean": 0.15110521108672978,
+          "random_minus_source_mean": 0.015172577780825619,
+          "direction": "lower_is_better",
+          "all_sources_worse_than_random_mean": false
+        }
+      }
+    },
+    "random_forest": {
+      "metrics": {
+        "roc_auc": {
+          "source_values": {
+            "Cleveland": 0.8052509212142481,
+            "Hungary": 0.8265254917703733,
+            "Switzerland": 0.8668478260869565
+          },
+          "mean": 0.8328747463571927,
+          "standard_deviation": 0.03128545105685001,
+          "median": 0.8265254917703733,
+          "range": 0.06159690487270841,
+          "random_split_mean": 0.8517124065514821,
+          "random_minus_source_mean": 0.01883766019428934,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": false
+        },
+        "balanced_accuracy": {
+          "source_values": {
+            "Cleveland": 0.7008685734339357,
+            "Hungary": 0.7508028904054597,
+            "Switzerland": 0.7619565217391304
+          },
+          "mean": 0.7378759951928421,
+          "standard_deviation": 0.03253095175233941,
+          "median": 0.7508028904054597,
+          "range": 0.061087948305194706,
+          "random_split_mean": 0.7660819932002385,
+          "random_minus_source_mean": 0.028205998007396427,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": true
+        },
+        "accuracy": {
+          "source_values": {
+            "Cleveland": 0.6963696369636964,
+            "Hungary": 0.7312925170068028,
+            "Switzerland": 0.7723577235772358
+          },
+          "mean": 0.7333399591825783,
+          "standard_deviation": 0.03803539590163418,
+          "median": 0.7312925170068028,
+          "range": 0.0759880866135394,
+          "random_split_mean": 0.766215034965035,
+          "random_minus_source_mean": 0.03287507578245663,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": false
+        },
+        "sensitivity": {
+          "source_values": {
+            "Cleveland": 0.7553956834532374,
+            "Hungary": 0.8207547169811321,
+            "Switzerland": 0.7739130434782608
+          },
+          "mean": 0.78335448130421,
+          "standard_deviation": 0.033686887316744865,
+          "median": 0.7739130434782608,
+          "range": 0.06535903352789474,
+          "random_split_mean": 0.7443385714864306,
+          "random_minus_source_mean": -0.03901590981777947,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": false
+        },
+        "specificity": {
+          "source_values": {
+            "Cleveland": 0.6463414634146342,
+            "Hungary": 0.6808510638297872,
+            "Switzerland": 0.75
+          },
+          "mean": 0.6923975090814739,
+          "standard_deviation": 0.05278506749278202,
+          "median": 0.6808510638297872,
+          "range": 0.10365853658536583,
+          "random_split_mean": 0.7878254149140466,
+          "random_minus_source_mean": 0.09542790583257266,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": true
+        },
+        "precision": {
+          "source_values": {
+            "Cleveland": 0.6441717791411042,
+            "Hungary": 0.5918367346938775,
+            "Switzerland": 0.978021978021978
+          },
+          "mean": 0.7380101639523199,
+          "standard_deviation": 0.20949699852045467,
+          "median": 0.6441717791411042,
+          "range": 0.38618524332810045,
+          "random_split_mean": 0.7814598951183693,
+          "random_minus_source_mean": 0.04344973116604944,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": false
+        },
+        "f1_score": {
+          "source_values": {
+            "Cleveland": 0.695364238410596,
+            "Hungary": 0.6877470355731226,
+            "Switzerland": 0.8640776699029126
+          },
+          "mean": 0.7490629812955437,
+          "standard_deviation": 0.09967842992019046,
+          "median": 0.695364238410596,
+          "range": 0.17633063432979001,
+          "random_split_mean": 0.7612163218546054,
+          "random_minus_source_mean": 0.012153340559061698,
+          "direction": "higher_is_better",
+          "all_sources_worse_than_random_mean": false
+        },
+        "brier_score": {
+          "source_values": {
+            "Cleveland": 0.1815204987165383,
+            "Hungary": 0.1868891534391534,
+            "Switzerland": 0.1623960252935863
+          },
+          "mean": 0.17693522581642598,
+          "standard_deviation": 0.012874271912041131,
+          "median": 0.1815204987165383,
+          "range": 0.024493128145567117,
+          "random_split_mean": 0.15861286740265904,
+          "random_minus_source_mean": 0.018322358413766948,
+          "direction": "lower_is_better",
+          "all_sources_worse_than_random_mean": true
+        }
+      }
+    }
+  }
+}

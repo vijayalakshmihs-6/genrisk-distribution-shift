@@ -1,0 +1,1163 @@
+{
+  "design": "per-source univariable descriptive associations on complete cases for each feature; no imputation, no pooling, no multivariable model",
+  "interpretation_warning": "Differences between sources are observed differences in association. They are not proof of concept shift.",
+  "sources": {
+    "Cleveland": {
+      "records": 303,
+      "events": 139,
+      "non_events": 164,
+      "source_level_reliability": "adequate",
+      "numeric": {
+        "age": {
+          "records": 303,
+          "usable_n": 303,
+          "missing_n": 0,
+          "events_usable": 139,
+          "non_events_usable": 164,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 56.62589928057554,
+          "non_event_mean": 52.58536585365854,
+          "within_source_auc": 0.6370196525706264,
+          "within_source_auc_ci": [
+            0.5739323784874539,
+            0.6980396780136866
+          ],
+          "standardized_difference_event_minus_nonevent": 0.4578285150213312,
+          "standardized_difference_ci": [
+            0.23573693870120288,
+            0.6986576714404352
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        },
+        "trestbps": {
+          "records": 303,
+          "usable_n": 303,
+          "missing_n": 0,
+          "events_usable": 139,
+          "non_events_usable": 164,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 134.568345323741,
+          "non_event_mean": 129.25,
+          "within_source_auc": 0.5740480786102825,
+          "within_source_auc_ci": [
+            0.5061551368661168,
+            0.6380209247236357
+          ],
+          "standardized_difference_event_minus_nonevent": 0.30517338349210454,
+          "standardized_difference_ci": [
+            0.06928488083929663,
+            0.5387034672017424
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        },
+        "chol": {
+          "records": 303,
+          "usable_n": 303,
+          "missing_n": 0,
+          "events_usable": 139,
+          "non_events_usable": 164,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 251.4748201438849,
+          "non_event_mean": 242.640243902439,
+          "within_source_auc": 0.5701658185646604,
+          "within_source_auc_ci": [
+            0.5052602430250921,
+            0.6348378004913142
+          ],
+          "standardized_difference_event_minus_nonevent": 0.170966090594108,
+          "standardized_difference_ci": [
+            -0.0487415344200075,
+            0.4222543676694598
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        },
+        "thalach": {
+          "records": 303,
+          "usable_n": 303,
+          "missing_n": 0,
+          "events_usable": 139,
+          "non_events_usable": 164,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 139.25899280575538,
+          "non_event_mean": 158.3780487804878,
+          "within_source_auc": 0.2547157396034392,
+          "within_source_auc_ci": [
+            0.2029615941393227,
+            0.3128410686085278
+          ],
+          "standardized_difference_event_minus_nonevent": -0.9181263397445941,
+          "standardized_difference_ci": [
+            -1.1624344631319605,
+            -0.6836698084884871
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        }
+      },
+      "categorical": {
+        "sex": [
+          {
+            "level": 0.0,
+            "usable_n": 303,
+            "missing_n": 0,
+            "level_n": 97,
+            "level_events": 25,
+            "rest_n": 206,
+            "rest_events": 114,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.25773195876288657,
+            "risk_in_rest": 0.5533980582524272,
+            "risk_difference": -0.2956660994895406,
+            "rd_lower": -0.39699673515319356,
+            "rd_upper": -0.17861603538337284,
+            "odds_ratio": {
+              "odds_ratio": 0.28021442495126714,
+              "lower": 0.16469277034388566,
+              "upper": 0.4767672787749935,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 1.0,
+            "usable_n": 303,
+            "missing_n": 0,
+            "level_n": 206,
+            "level_events": 114,
+            "rest_n": 97,
+            "rest_events": 25,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.5533980582524272,
+            "risk_in_rest": 0.25773195876288657,
+            "risk_difference": 0.2956660994895406,
+            "rd_lower": 0.17861603538337284,
+            "rd_upper": 0.39699673515319356,
+            "odds_ratio": {
+              "odds_ratio": 3.568695652173913,
+              "lower": 2.0974593780206594,
+              "upper": 6.0719119479984265,
+              "continuity_correction_applied": false
+            }
+          }
+        ],
+        "cp": [
+          {
+            "level": 1.0,
+            "usable_n": 303,
+            "missing_n": 0,
+            "level_n": 23,
+            "level_events": 7,
+            "rest_n": 280,
+            "rest_events": 132,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.30434782608695654,
+            "risk_in_rest": 0.4714285714285714,
+            "risk_difference": -0.16708074534161488,
+            "rd_lower": -0.326494536095501,
+            "rd_upper": 0.04521683568597659,
+            "odds_ratio": {
+              "odds_ratio": 0.4905303030303031,
+              "lower": 0.19574858191961497,
+              "upper": 1.2292297386338797,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 2.0,
+            "usable_n": 303,
+            "missing_n": 0,
+            "level_n": 50,
+            "level_events": 9,
+            "rest_n": 253,
+            "rest_events": 130,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.18,
+            "risk_in_rest": 0.5138339920948617,
+            "risk_difference": -0.3338339920948617,
+            "rd_lower": -0.4362255727883734,
+            "rd_upper": -0.19193419788553034,
+            "odds_ratio": {
+              "odds_ratio": 0.2076923076923077,
+              "lower": 0.0968946965049187,
+              "upper": 0.4451853014717528,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 3.0,
+            "usable_n": 303,
+            "missing_n": 0,
+            "level_n": 86,
+            "level_events": 18,
+            "rest_n": 217,
+            "rest_events": 121,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.20930232558139536,
+            "risk_in_rest": 0.5576036866359447,
+            "risk_difference": -0.34830136105454934,
+            "rd_lower": -0.44542513846818804,
+            "rd_upper": -0.23030395407065768,
+            "odds_ratio": {
+              "odds_ratio": 0.21001458434613515,
+              "lower": 0.11705597043101224,
+              "upper": 0.3767951816184735,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 4.0,
+            "usable_n": 303,
+            "missing_n": 0,
+            "level_n": 144,
+            "level_events": 105,
+            "rest_n": 159,
+            "rest_events": 34,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.7291666666666666,
+            "risk_in_rest": 0.2138364779874214,
+            "risk_difference": 0.5153301886792452,
+            "rd_lower": 0.4105911401523927,
+            "rd_upper": 0.6022093559112949,
+            "odds_ratio": {
+              "odds_ratio": 9.89819004524887,
+              "lower": 5.837699176299127,
+              "upper": 16.783010431513123,
+              "continuity_correction_applied": false
+            }
+          }
+        ],
+        "restecg": [
+          {
+            "level": 0.0,
+            "usable_n": 303,
+            "missing_n": 0,
+            "level_n": 151,
+            "level_events": 56,
+            "rest_n": 152,
+            "rest_events": 83,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.3708609271523179,
+            "risk_in_rest": 0.5460526315789473,
+            "risk_difference": -0.17519170442662946,
+            "rd_lower": -0.2812876830443804,
+            "rd_upper": -0.06299897062858052,
+            "odds_ratio": {
+              "odds_ratio": 0.4900443880786304,
+              "lower": 0.30956239378869377,
+              "upper": 0.7757515354118898,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 1.0,
+            "usable_n": 303,
+            "missing_n": 0,
+            "level_n": 4,
+            "level_events": 3,
+            "rest_n": 299,
+            "rest_events": 136,
+            "sparse": true,
+            "status": "estimated",
+            "risk_in_level": 0.75,
+            "risk_in_rest": 0.45484949832775917,
+            "risk_difference": 0.29515050167224083,
+            "rd_lower": -0.15776557935238733,
+            "rd_upper": 0.5069671722040658,
+            "odds_ratio": {
+              "odds_ratio": 3.5955882352941178,
+              "lower": 0.36976702870561695,
+              "upper": 34.963243756592625,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 2.0,
+            "usable_n": 303,
+            "missing_n": 0,
+            "level_n": 148,
+            "level_events": 80,
+            "rest_n": 155,
+            "rest_events": 59,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.5405405405405406,
+            "risk_in_rest": 0.38064516129032255,
+            "risk_difference": 0.15989537925021802,
+            "rd_lower": 0.04763516628495881,
+            "rd_upper": 0.26668803629801663,
+            "odds_ratio": {
+              "odds_ratio": 1.9142572283150547,
+              "lower": 1.2110292109181686,
+              "upper": 3.0258400896690216,
+              "continuity_correction_applied": false
+            }
+          }
+        ]
+      }
+    },
+    "Hungary": {
+      "records": 294,
+      "events": 106,
+      "non_events": 188,
+      "source_level_reliability": "adequate",
+      "numeric": {
+        "age": {
+          "records": 294,
+          "usable_n": 294,
+          "missing_n": 0,
+          "events_usable": 106,
+          "non_events_usable": 188,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 49.4811320754717,
+          "non_event_mean": 46.8936170212766,
+          "within_source_auc": 0.586762344439984,
+          "within_source_auc_ci": [
+            0.5203651896828583,
+            0.6542302288237656
+          ],
+          "standardized_difference_event_minus_nonevent": 0.3349432936149754,
+          "standardized_difference_ci": [
+            0.10189143461796926,
+            0.5776951195262167
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        },
+        "trestbps": {
+          "records": 294,
+          "usable_n": 293,
+          "missing_n": 1,
+          "events_usable": 106,
+          "non_events_usable": 187,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 135.8490566037736,
+          "non_event_mean": 130.7326203208556,
+          "within_source_auc": 0.585813742306528,
+          "within_source_auc_ci": [
+            0.5205043638381596,
+            0.6542736605791545
+          ],
+          "standardized_difference_event_minus_nonevent": 0.29264134139137754,
+          "standardized_difference_ci": [
+            0.05592922372934444,
+            0.5474531639664397
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        },
+        "chol": {
+          "records": 294,
+          "usable_n": 271,
+          "missing_n": 23,
+          "events_usable": 101,
+          "non_events_usable": 170,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 269.18811881188117,
+          "non_event_mean": 239.95294117647057,
+          "within_source_auc": 0.6053290623179965,
+          "within_source_auc_ci": [
+            0.5351121141525917,
+            0.6728356144437972
+          ],
+          "standardized_difference_event_minus_nonevent": 0.44107407174618524,
+          "standardized_difference_ci": [
+            0.1873440814942439,
+            0.6811761750444383
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        },
+        "thalach": {
+          "records": 294,
+          "usable_n": 293,
+          "missing_n": 1,
+          "events_usable": 106,
+          "non_events_usable": 187,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 128.76415094339623,
+          "non_event_mean": 145.00534759358288,
+          "within_source_auc": 0.3076127535062052,
+          "within_source_auc_ci": [
+            0.24621317223287256,
+            0.3716848703460801
+          ],
+          "standardized_difference_event_minus_nonevent": -0.7284691381476021,
+          "standardized_difference_ci": [
+            -0.9881280044237648,
+            -0.4854371149632647
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        }
+      },
+      "categorical": {
+        "sex": [
+          {
+            "level": 0.0,
+            "usable_n": 294,
+            "missing_n": 0,
+            "level_n": 81,
+            "level_events": 12,
+            "rest_n": 213,
+            "rest_events": 94,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.14814814814814814,
+            "risk_in_rest": 0.4413145539906103,
+            "risk_difference": -0.2931664058424622,
+            "rd_lower": -0.3840935157702903,
+            "rd_upper": -0.17951895492478373,
+            "odds_ratio": {
+              "odds_ratio": 0.22016651248843663,
+              "lower": 0.11265750802298603,
+              "upper": 0.4302713070080575,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 1.0,
+            "usable_n": 294,
+            "missing_n": 0,
+            "level_n": 213,
+            "level_events": 94,
+            "rest_n": 81,
+            "rest_events": 12,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.4413145539906103,
+            "risk_in_rest": 0.14814814814814814,
+            "risk_difference": 0.2931664058424622,
+            "rd_lower": 0.17951895492478373,
+            "rd_upper": 0.3840935157702903,
+            "odds_ratio": {
+              "odds_ratio": 4.542016806722689,
+              "lower": 2.3241150030514897,
+              "upper": 8.876461210165997,
+              "continuity_correction_applied": false
+            }
+          }
+        ],
+        "cp": [
+          {
+            "level": 1.0,
+            "usable_n": 294,
+            "missing_n": 0,
+            "level_n": 11,
+            "level_events": 4,
+            "rest_n": 283,
+            "rest_events": 102,
+            "sparse": true,
+            "status": "estimated",
+            "risk_in_level": 0.36363636363636365,
+            "risk_in_rest": 0.36042402826855124,
+            "risk_difference": 0.0032123353678124023,
+            "rd_lower": -0.21641000675950275,
+            "rd_upper": 0.2908368566355505,
+            "odds_ratio": {
+              "odds_ratio": 1.0140056022408963,
+              "lower": 0.2898761844487318,
+              "upper": 3.547057042065399,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 2.0,
+            "usable_n": 294,
+            "missing_n": 0,
+            "level_n": 106,
+            "level_events": 8,
+            "rest_n": 188,
+            "rest_events": 98,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.07547169811320754,
+            "risk_in_rest": 0.5212765957446809,
+            "risk_difference": -0.44580489763147335,
+            "rd_lower": -0.5250926438634591,
+            "rd_upper": -0.34848922542680005,
+            "odds_ratio": {
+              "odds_ratio": 0.07496876301541026,
+              "lower": 0.03452419714935092,
+              "upper": 0.16279351562463232,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 3.0,
+            "usable_n": 294,
+            "missing_n": 0,
+            "level_n": 54,
+            "level_events": 11,
+            "rest_n": 240,
+            "rest_events": 95,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.2037037037037037,
+            "risk_in_rest": 0.3958333333333333,
+            "risk_difference": -0.19212962962962962,
+            "rd_lower": -0.2987322406315533,
+            "rd_upper": -0.05329036303553389,
+            "odds_ratio": {
+              "odds_ratio": 0.390452876376989,
+              "lower": 0.1917763364987977,
+              "upper": 0.7949544320971008,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 4.0,
+            "usable_n": 294,
+            "missing_n": 0,
+            "level_n": 123,
+            "level_events": 83,
+            "rest_n": 171,
+            "rest_events": 23,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.6747967479674797,
+            "risk_in_rest": 0.13450292397660818,
+            "risk_difference": 0.5402938239908714,
+            "rd_lower": 0.4350505854414102,
+            "rd_upper": 0.6280513080339296,
+            "odds_ratio": {
+              "odds_ratio": 13.35217391304348,
+              "lower": 7.482991901950576,
+              "upper": 23.82476829323934,
+              "continuity_correction_applied": false
+            }
+          }
+        ],
+        "restecg": [
+          {
+            "level": 0.0,
+            "usable_n": 293,
+            "missing_n": 1,
+            "level_n": 235,
+            "level_events": 85,
+            "rest_n": 58,
+            "rest_events": 20,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.3617021276595745,
+            "risk_in_rest": 0.3448275862068966,
+            "risk_difference": 0.016874541452677916,
+            "rd_lower": -0.12441526022986069,
+            "rd_upper": 0.14305995710716138,
+            "odds_ratio": {
+              "odds_ratio": 1.0766666666666667,
+              "lower": 0.588942220052501,
+              "upper": 1.9682934448268523,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 1.0,
+            "usable_n": 293,
+            "missing_n": 1,
+            "level_n": 52,
+            "level_events": 19,
+            "rest_n": 241,
+            "rest_events": 86,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.36538461538461536,
+            "risk_in_rest": 0.35684647302904565,
+            "risk_difference": 0.008538142355569711,
+            "rd_lower": -0.12434604220217063,
+            "rd_upper": 0.15621903204098778,
+            "odds_ratio": {
+              "odds_ratio": 1.0377026074700493,
+              "lower": 0.5565932083068126,
+              "upper": 1.9346745261694906,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 2.0,
+            "usable_n": 293,
+            "missing_n": 1,
+            "level_n": 6,
+            "level_events": 1,
+            "rest_n": 287,
+            "rest_events": 104,
+            "sparse": true,
+            "status": "estimated",
+            "risk_in_level": 0.16666666666666666,
+            "risk_in_rest": 0.3623693379790941,
+            "risk_difference": -0.19570267131242744,
+            "rd_lower": -0.34376545853828366,
+            "rd_upper": 0.204717634316213,
+            "odds_ratio": {
+              "odds_ratio": 0.35192307692307695,
+              "lower": 0.04056604331018296,
+              "upper": 3.053042445475991,
+              "continuity_correction_applied": false
+            }
+          }
+        ]
+      }
+    },
+    "Long Beach VA": {
+      "records": 200,
+      "events": 149,
+      "non_events": 51,
+      "source_level_reliability": "limited",
+      "numeric": {
+        "age": {
+          "records": 200,
+          "usable_n": 200,
+          "missing_n": 0,
+          "events_usable": 149,
+          "non_events_usable": 51,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 60.214765100671144,
+          "non_event_mean": 56.8235294117647,
+          "within_source_auc": 0.59665745492828,
+          "within_source_auc_ci": [
+            0.503750493485985,
+            0.6848302408211606
+          ],
+          "standardized_difference_event_minus_nonevent": 0.4410383003342704,
+          "standardized_difference_ci": [
+            0.09157090039785362,
+            0.789562317111474
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        },
+        "trestbps": {
+          "records": 200,
+          "usable_n": 143,
+          "missing_n": 57,
+          "events_usable": 111,
+          "non_events_usable": 32,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 136.0810810810811,
+          "non_event_mean": 129.90625,
+          "within_source_auc": 0.6016328828828829,
+          "within_source_auc_ci": [
+            0.4849380630630631,
+            0.7093574042792791
+          ],
+          "standardized_difference_event_minus_nonevent": 0.33688958114456113,
+          "standardized_difference_ci": [
+            -0.05975865153085257,
+            0.7325225539413529
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        },
+        "chol": {
+          "records": 200,
+          "usable_n": 144,
+          "missing_n": 56,
+          "events_usable": 106,
+          "non_events_usable": 38,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 242.8679245283019,
+          "non_event_mean": 230.3684210526316,
+          "within_source_auc": 0.6015392254220456,
+          "within_source_auc_ci": [
+            0.492769364448858,
+            0.7024608987090367
+          ],
+          "standardized_difference_event_minus_nonevent": 0.2372587017348174,
+          "standardized_difference_ci": [
+            -0.17743320587154873,
+            0.6672785698657231
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        },
+        "thalach": {
+          "records": 200,
+          "usable_n": 147,
+          "missing_n": 53,
+          "events_usable": 115,
+          "non_events_usable": 32,
+          "status": "estimated",
+          "reliability": "adequate_for_description",
+          "event_mean": 122.2,
+          "non_event_mean": 124.9375,
+          "within_source_auc": 0.46834239130434785,
+          "within_source_auc_ci": [
+            0.342109375,
+            0.600431385869565
+          ],
+          "standardized_difference_event_minus_nonevent": -0.12422464746335743,
+          "standardized_difference_ci": [
+            -0.6180734719868659,
+            0.3487620254049827
+          ],
+          "ci_method": "percentile bootstrap of usable records within each outcome class (test-sample variability only)"
+        }
+      },
+      "categorical": {
+        "sex": [
+          {
+            "level": 0.0,
+            "usable_n": 200,
+            "missing_n": 0,
+            "level_n": 6,
+            "level_events": 3,
+            "rest_n": 194,
+            "rest_events": 146,
+            "sparse": true,
+            "status": "estimated",
+            "risk_in_level": 0.5,
+            "risk_in_rest": 0.7525773195876289,
+            "risk_difference": -0.25257731958762886,
+            "rd_lower": -0.5698397508628412,
+            "rd_upper": 0.06654479126860163,
+            "odds_ratio": {
+              "odds_ratio": 0.32876712328767116,
+              "lower": 0.06420995164765084,
+              "upper": 1.6833499883005327,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 1.0,
+            "usable_n": 200,
+            "missing_n": 0,
+            "level_n": 194,
+            "level_events": 146,
+            "rest_n": 6,
+            "rest_events": 3,
+            "sparse": true,
+            "status": "estimated",
+            "risk_in_level": 0.7525773195876289,
+            "risk_in_rest": 0.5,
+            "risk_difference": 0.25257731958762886,
+            "rd_lower": -0.06654479126860163,
+            "rd_upper": 0.5698397508628412,
+            "odds_ratio": {
+              "odds_ratio": 3.0416666666666665,
+              "lower": 0.5940535283512695,
+              "upper": 15.573909874398508,
+              "continuity_correction_applied": false
+            }
+          }
+        ],
+        "cp": [
+          {
+            "level": 1.0,
+            "usable_n": 200,
+            "missing_n": 0,
+            "level_n": 8,
+            "level_events": 5,
+            "rest_n": 192,
+            "rest_events": 144,
+            "sparse": true,
+            "status": "estimated",
+            "risk_in_level": 0.625,
+            "risk_in_rest": 0.75,
+            "risk_difference": -0.125,
+            "rd_lower": -0.44912132071209876,
+            "rd_upper": 0.12206436894113665,
+            "odds_ratio": {
+              "odds_ratio": 0.5555555555555556,
+              "lower": 0.1279720034797866,
+              "upper": 2.411792946239156,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 2.0,
+            "usable_n": 200,
+            "missing_n": 0,
+            "level_n": 14,
+            "level_events": 5,
+            "rest_n": 186,
+            "rest_events": 144,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.35714285714285715,
+            "risk_in_rest": 0.7741935483870968,
+            "risk_difference": -0.4170506912442396,
+            "rd_lower": -0.6181828118351249,
+            "rd_upper": -0.15362041340575838,
+            "odds_ratio": {
+              "odds_ratio": 0.16203703703703703,
+              "lower": 0.05151376658577258,
+              "upper": 0.5096890231861568,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 3.0,
+            "usable_n": 200,
+            "missing_n": 0,
+            "level_n": 47,
+            "level_events": 31,
+            "rest_n": 153,
+            "rest_events": 118,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.6595744680851063,
+            "risk_in_rest": 0.7712418300653595,
+            "risk_difference": -0.11166736198025318,
+            "rd_lower": -0.26639956446506324,
+            "rd_upper": 0.027577542080710338,
+            "odds_ratio": {
+              "odds_ratio": 0.5746822033898304,
+              "lower": 0.2820983013888049,
+              "upper": 1.1707253580297416,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 4.0,
+            "usable_n": 200,
+            "missing_n": 0,
+            "level_n": 131,
+            "level_events": 108,
+            "rest_n": 69,
+            "rest_events": 41,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.8244274809160306,
+            "risk_in_rest": 0.5942028985507246,
+            "risk_difference": 0.23022458236530596,
+            "rd_lower": 0.09931278556375492,
+            "rd_upper": 0.36054131331508965,
+            "odds_ratio": {
+              "odds_ratio": 3.2067868504772004,
+              "lower": 1.6601017928589406,
+              "upper": 6.194488764862911,
+              "continuity_correction_applied": false
+            }
+          }
+        ],
+        "restecg": [
+          {
+            "level": 0.0,
+            "usable_n": 200,
+            "missing_n": 0,
+            "level_n": 80,
+            "level_events": 62,
+            "rest_n": 120,
+            "rest_events": 87,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.775,
+            "risk_in_rest": 0.725,
+            "risk_difference": 0.050000000000000044,
+            "rd_lower": -0.0755453476069842,
+            "rd_upper": 0.16582837818686177,
+            "odds_ratio": {
+              "odds_ratio": 1.3065134099616857,
+              "lower": 0.6751013968170375,
+              "upper": 2.5284754237774565,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 1.0,
+            "usable_n": 200,
+            "missing_n": 0,
+            "level_n": 93,
+            "level_events": 68,
+            "rest_n": 107,
+            "rest_events": 81,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.7311827956989247,
+            "risk_in_rest": 0.7570093457943925,
+            "risk_difference": -0.02582655009546775,
+            "rd_lower": -0.1470526529333231,
+            "rd_upper": 0.09376343100211877,
+            "odds_ratio": {
+              "odds_ratio": 0.8730864197530864,
+              "lower": 0.4619163194362697,
+              "upper": 1.650255391036111,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 2.0,
+            "usable_n": 200,
+            "missing_n": 0,
+            "level_n": 27,
+            "level_events": 19,
+            "rest_n": 173,
+            "rest_events": 130,
+            "sparse": false,
+            "status": "estimated",
+            "risk_in_level": 0.7037037037037037,
+            "risk_in_rest": 0.7514450867052023,
+            "risk_difference": -0.04774138300149855,
+            "rd_lower": -0.24511098213592608,
+            "rd_upper": 0.10651405018415921,
+            "odds_ratio": {
+              "odds_ratio": 0.7855769230769231,
+              "lower": 0.3209522956636912,
+              "upper": 1.9228125500546809,
+              "continuity_correction_applied": false
+            }
+          }
+        ]
+      }
+    },
+    "Switzerland": {
+      "records": 123,
+      "events": 115,
+      "non_events": 8,
+      "source_level_reliability": "not_reliable",
+      "numeric": {
+        "age": {
+          "records": 123,
+          "usable_n": 123,
+          "missing_n": 0,
+          "events_usable": 115,
+          "non_events_usable": 8,
+          "status": "not_estimated",
+          "reason": "fewer than 10 usable records in a class"
+        },
+        "trestbps": {
+          "records": 123,
+          "usable_n": 121,
+          "missing_n": 2,
+          "events_usable": 113,
+          "non_events_usable": 8,
+          "status": "not_estimated",
+          "reason": "fewer than 10 usable records in a class"
+        },
+        "chol": {
+          "records": 123,
+          "usable_n": 0,
+          "missing_n": 123,
+          "events_usable": 0,
+          "non_events_usable": 0,
+          "status": "not_estimated",
+          "reason": "fewer than 10 usable records in a class"
+        },
+        "thalach": {
+          "records": 123,
+          "usable_n": 122,
+          "missing_n": 1,
+          "events_usable": 114,
+          "non_events_usable": 8,
+          "status": "not_estimated",
+          "reason": "fewer than 10 usable records in a class"
+        }
+      },
+      "categorical": {
+        "sex": [
+          {
+            "level": 0.0,
+            "usable_n": 123,
+            "missing_n": 0,
+            "level_n": 10,
+            "level_events": 10,
+            "rest_n": 113,
+            "rest_events": 105,
+            "sparse": true,
+            "status": "estimated_unreliable",
+            "risk_in_level": 1.0,
+            "risk_in_rest": 0.9292035398230089,
+            "risk_difference": 0.07079646017699115,
+            "rd_lower": -0.208871075988878,
+            "rd_upper": 0.1335075191985946,
+            "odds_ratio": {
+              "odds_ratio": 1.6919431279620851,
+              "lower": 0.09108544426370742,
+              "upper": 31.428419451632887,
+              "continuity_correction_applied": true
+            }
+          },
+          {
+            "level": 1.0,
+            "usable_n": 123,
+            "missing_n": 0,
+            "level_n": 113,
+            "level_events": 105,
+            "rest_n": 10,
+            "rest_events": 10,
+            "sparse": true,
+            "status": "estimated_unreliable",
+            "risk_in_level": 0.9292035398230089,
+            "risk_in_rest": 1.0,
+            "risk_difference": -0.07079646017699115,
+            "rd_lower": -0.1335075191985946,
+            "rd_upper": 0.208871075988878,
+            "odds_ratio": {
+              "odds_ratio": 0.5910364145658263,
+              "lower": 0.03181833567987601,
+              "upper": 10.978702558718764,
+              "continuity_correction_applied": true
+            }
+          }
+        ],
+        "cp": [
+          {
+            "level": 1.0,
+            "usable_n": 123,
+            "missing_n": 0,
+            "level_n": 4,
+            "level_events": 4,
+            "rest_n": 119,
+            "rest_events": 111,
+            "sparse": true,
+            "status": "estimated_unreliable",
+            "risk_in_level": 1.0,
+            "risk_in_rest": 0.9327731092436975,
+            "risk_difference": 0.0672268907563025,
+            "rd_lower": -0.42375883527704844,
+            "rd_upper": 0.12706511646307994,
+            "odds_ratio": {
+              "odds_ratio": 0.6860986547085202,
+              "lower": 0.034028435198708115,
+              "upper": 13.833470779482468,
+              "continuity_correction_applied": true
+            }
+          },
+          {
+            "level": 2.0,
+            "usable_n": 123,
+            "missing_n": 0,
+            "level_n": 4,
+            "level_events": 2,
+            "rest_n": 119,
+            "rest_events": 113,
+            "sparse": true,
+            "status": "estimated_unreliable",
+            "risk_in_level": 0.5,
+            "risk_in_rest": 0.9495798319327731,
+            "risk_difference": -0.44957983193277307,
+            "rd_lower": -0.8005893102201816,
+            "rd_upper": -0.09528779009755467,
+            "odds_ratio": {
+              "odds_ratio": 0.05309734513274337,
+              "lower": 0.006341465746524262,
+              "upper": 0.44458618446231163,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 3.0,
+            "usable_n": 123,
+            "missing_n": 0,
+            "level_n": 17,
+            "level_events": 13,
+            "rest_n": 106,
+            "rest_events": 102,
+            "sparse": true,
+            "status": "estimated_unreliable",
+            "risk_in_level": 0.7647058823529411,
+            "risk_in_rest": 0.9622641509433962,
+            "risk_difference": -0.1975582685904551,
+            "rd_lower": -0.43599066664386077,
+            "rd_upper": -0.04727121806034784,
+            "odds_ratio": {
+              "odds_ratio": 0.12745098039215685,
+              "lower": 0.028401344985602154,
+              "upper": 0.5719360266619979,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 4.0,
+            "usable_n": 123,
+            "missing_n": 0,
+            "level_n": 98,
+            "level_events": 96,
+            "rest_n": 25,
+            "rest_events": 19,
+            "sparse": true,
+            "status": "estimated_unreliable",
+            "risk_in_level": 0.9795918367346939,
+            "risk_in_rest": 0.76,
+            "risk_difference": 0.21959183673469385,
+            "rd_lower": 0.08456383701573394,
+            "rd_upper": 0.4144510404028611,
+            "odds_ratio": {
+              "odds_ratio": 15.157894736842104,
+              "lower": 2.8412796957061373,
+              "upper": 80.86559489388225,
+              "continuity_correction_applied": false
+            }
+          }
+        ],
+        "restecg": [
+          {
+            "level": 0.0,
+            "usable_n": 122,
+            "missing_n": 1,
+            "level_n": 85,
+            "level_events": 80,
+            "rest_n": 37,
+            "rest_events": 34,
+            "sparse": true,
+            "status": "estimated_unreliable",
+            "risk_in_level": 0.9411764705882353,
+            "risk_in_rest": 0.918918918918919,
+            "risk_difference": 0.02225755166931631,
+            "rd_lower": -0.0668886143949632,
+            "rd_upper": 0.15835501126156637,
+            "odds_ratio": {
+              "odds_ratio": 1.411764705882353,
+              "lower": 0.31927817826017746,
+              "upper": 6.242454763541468,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 1.0,
+            "usable_n": 122,
+            "missing_n": 1,
+            "level_n": 30,
+            "level_events": 28,
+            "rest_n": 92,
+            "rest_events": 86,
+            "sparse": true,
+            "status": "estimated_unreliable",
+            "risk_in_level": 0.9333333333333333,
+            "risk_in_rest": 0.9347826086956522,
+            "risk_difference": -0.0014492753623188692,
+            "rd_lower": -0.1521352337965324,
+            "rd_upper": 0.08340322612413283,
+            "odds_ratio": {
+              "odds_ratio": 0.9767441860465117,
+              "lower": 0.18643337201811888,
+              "upper": 5.11726626326827,
+              "continuity_correction_applied": false
+            }
+          },
+          {
+            "level": 2.0,
+            "usable_n": 122,
+            "missing_n": 1,
+            "level_n": 7,
+            "level_events": 6,
+            "rest_n": 115,
+            "rest_events": 108,
+            "sparse": true,
+            "status": "estimated_unreliable",
+            "risk_in_level": 0.8571428571428571,
+            "risk_in_rest": 0.9391304347826087,
+            "risk_difference": -0.08198757763975162,
+            "rd_lower": -0.45355991883979685,
+            "rd_upper": 0.04941442224274864,
+            "odds_ratio": {
+              "odds_ratio": 0.3888888888888889,
+              "lower": 0.04095626182165924,
+              "upper": 3.692587193620683,
+              "continuity_correction_applied": false
+            }
+          }
+        ]
+      },
+      "warning": "Only 8 records in the minority outcome class: estimates are unstable and must not be read as reliable associations."
+    }
+  }
+}

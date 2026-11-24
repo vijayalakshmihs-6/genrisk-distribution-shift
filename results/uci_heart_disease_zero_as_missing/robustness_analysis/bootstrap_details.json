@@ -1,0 +1,440 @@
+[
+  {
+    "fold": "holdout_cleveland",
+    "held_out_source": "Cleveland",
+    "model": "logistic_regression",
+    "method": "class-stratified percentile bootstrap with duplicate groups sampled as clusters",
+    "confidence_level": 0.95,
+    "alpha": 0.050000000000000044,
+    "seed": 2026,
+    "n_resamples": 2000,
+    "class_counts": {
+      "0": 164,
+      "1": 139
+    },
+    "duplicate_group_count": 303,
+    "metrics": {
+      "roc_auc": {
+        "point_estimate": 0.8478241796806456,
+        "lower": 0.8047464467450429,
+        "upper": 0.8886273907703105,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "balanced_accuracy": {
+        "point_estimate": 0.7770222846113353,
+        "lower": 0.7290972100368486,
+        "upper": 0.8224469205123706,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "accuracy": {
+        "point_estimate": 0.7722772277227723,
+        "lower": 0.7260726072607261,
+        "upper": 0.8184818481848185,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "sensitivity": {
+        "point_estimate": 0.8345323741007195,
+        "lower": 0.7697841726618705,
+        "upper": 0.8920863309352518,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "specificity": {
+        "point_estimate": 0.7195121951219512,
+        "lower": 0.6522865853658537,
+        "upper": 0.7865853658536586,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "precision": {
+        "point_estimate": 0.7160493827160493,
+        "lower": 0.6648633549750868,
+        "upper": 0.767127595416559,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "f1_score": {
+        "point_estimate": 0.770764119601329,
+        "lower": 0.7242524916943521,
+        "upper": 0.8157960746347473,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "brier_score": {
+        "point_estimate": 0.1589537611578089,
+        "lower": 0.13675682444273335,
+        "upper": 0.18197458282905432,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      }
+    }
+  },
+  {
+    "fold": "holdout_cleveland",
+    "held_out_source": "Cleveland",
+    "model": "random_forest",
+    "method": "class-stratified percentile bootstrap with duplicate groups sampled as clusters",
+    "confidence_level": 0.95,
+    "alpha": 0.050000000000000044,
+    "seed": 2027,
+    "n_resamples": 2000,
+    "class_counts": {
+      "0": 164,
+      "1": 139
+    },
+    "duplicate_group_count": 303,
+    "metrics": {
+      "roc_auc": {
+        "point_estimate": 0.8052509212142481,
+        "lower": 0.7524724732409195,
+        "upper": 0.8491210080715915,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "balanced_accuracy": {
+        "point_estimate": 0.7008685734339357,
+        "lower": 0.6457492542551324,
+        "upper": 0.7477106729250745,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "accuracy": {
+        "point_estimate": 0.6963696369636964,
+        "lower": 0.6402640264026402,
+        "upper": 0.7425742574257426,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "sensitivity": {
+        "point_estimate": 0.7553956834532374,
+        "lower": 0.6834532374100719,
+        "upper": 0.8201438848920863,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "specificity": {
+        "point_estimate": 0.6463414634146342,
+        "lower": 0.573170731707317,
+        "upper": 0.7134146341463414,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "precision": {
+        "point_estimate": 0.6441717791411042,
+        "lower": 0.5909024455077087,
+        "upper": 0.6928235294117646,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "f1_score": {
+        "point_estimate": 0.695364238410596,
+        "lower": 0.6414847700086324,
+        "upper": 0.7409893678311422,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "brier_score": {
+        "point_estimate": 0.1815204987165383,
+        "lower": 0.1609349614961496,
+        "upper": 0.20504655207187383,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      }
+    }
+  },
+  {
+    "fold": "holdout_hungary",
+    "held_out_source": "Hungary",
+    "model": "logistic_regression",
+    "method": "class-stratified percentile bootstrap with duplicate groups sampled as clusters",
+    "confidence_level": 0.95,
+    "alpha": 0.050000000000000044,
+    "seed": 2126,
+    "n_resamples": 2000,
+    "class_counts": {
+      "0": 188,
+      "1": 106
+    },
+    "duplicate_group_count": 293,
+    "metrics": {
+      "roc_auc": {
+        "point_estimate": 0.8437374548374147,
+        "lower": 0.797142064372919,
+        "upper": 0.8899442538593482,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "balanced_accuracy": {
+        "point_estimate": 0.7797069450020073,
+        "lower": 0.7318632029248796,
+        "upper": 0.8238730955503986,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "accuracy": {
+        "point_estimate": 0.7551020408163265,
+        "lower": 0.7074580344083026,
+        "upper": 0.8,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "sensitivity": {
+        "point_estimate": 0.8679245283018868,
+        "lower": 0.8018867924528302,
+        "upper": 0.9247641509433949,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "specificity": {
+        "point_estimate": 0.6914893617021277,
+        "lower": 0.630932131072932,
+        "upper": 0.7553191489361702,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "precision": {
+        "point_estimate": 0.6133333333333333,
+        "lower": 0.5641025641025641,
+        "upper": 0.6690647482014388,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "f1_score": {
+        "point_estimate": 0.71875,
+        "lower": 0.6691722335578724,
+        "upper": 0.7656376008064515,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "brier_score": {
+        "point_estimate": 0.1971213408820755,
+        "lower": 0.16646868561550346,
+        "upper": 0.22748952245911902,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      }
+    }
+  },
+  {
+    "fold": "holdout_hungary",
+    "held_out_source": "Hungary",
+    "model": "random_forest",
+    "method": "class-stratified percentile bootstrap with duplicate groups sampled as clusters",
+    "confidence_level": 0.95,
+    "alpha": 0.050000000000000044,
+    "seed": 2127,
+    "n_resamples": 2000,
+    "class_counts": {
+      "0": 188,
+      "1": 106
+    },
+    "duplicate_group_count": 293,
+    "metrics": {
+      "roc_auc": {
+        "point_estimate": 0.8265254917703733,
+        "lower": 0.7771430703162966,
+        "upper": 0.8732982486953031,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "balanced_accuracy": {
+        "point_estimate": 0.7508028904054597,
+        "lower": 0.7006222400642312,
+        "upper": 0.8005442261313662,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "accuracy": {
+        "point_estimate": 0.7312925170068028,
+        "lower": 0.6824055199267064,
+        "upper": 0.7815699658703071,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "sensitivity": {
+        "point_estimate": 0.8207547169811321,
+        "lower": 0.7452830188679245,
+        "upper": 0.8867924528301887,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "specificity": {
+        "point_estimate": 0.6808510638297872,
+        "lower": 0.6096256684491979,
+        "upper": 0.746065162907268,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "precision": {
+        "point_estimate": 0.5918367346938775,
+        "lower": 0.5399868421052632,
+        "upper": 0.6492632639721102,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "f1_score": {
+        "point_estimate": 0.6877470355731226,
+        "lower": 0.6356589147286822,
+        "upper": 0.741042778692181,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "brier_score": {
+        "point_estimate": 0.18688915343915344,
+        "lower": 0.15835695895307275,
+        "upper": 0.21777167139077852,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      }
+    }
+  },
+  {
+    "fold": "holdout_switzerland",
+    "held_out_source": "Switzerland",
+    "model": "logistic_regression",
+    "method": "class-stratified percentile bootstrap with duplicate groups sampled as clusters",
+    "confidence_level": 0.95,
+    "alpha": 0.050000000000000044,
+    "seed": 2226,
+    "n_resamples": 2000,
+    "class_counts": {
+      "0": 8,
+      "1": 115
+    },
+    "duplicate_group_count": 123,
+    "metrics": {
+      "roc_auc": {
+        "point_estimate": 0.817391304347826,
+        "lower": 0.6728260869565217,
+        "upper": 0.9424184782608693,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "balanced_accuracy": {
+        "point_estimate": 0.7168478260869565,
+        "lower": 0.5380434782608696,
+        "upper": 0.8869565217391304,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "accuracy": {
+        "point_estimate": 0.7967479674796748,
+        "lower": 0.7235772357723578,
+        "upper": 0.8617886178861789,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "sensitivity": {
+        "point_estimate": 0.808695652173913,
+        "lower": 0.7304347826086957,
+        "upper": 0.8782608695652174,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "specificity": {
+        "point_estimate": 0.625,
+        "lower": 0.25,
+        "upper": 1.0,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "precision": {
+        "point_estimate": 0.96875,
+        "lower": 0.9405940594059405,
+        "upper": 1.0,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "f1_score": {
+        "point_estimate": 0.8815165876777251,
+        "lower": 0.8316831683168316,
+        "upper": 0.9223744292237442,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "brier_score": {
+        "point_estimate": 0.14275826456278193,
+        "lower": 0.11174629242789018,
+        "upper": 0.17671495050875738,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      }
+    }
+  },
+  {
+    "fold": "holdout_switzerland",
+    "held_out_source": "Switzerland",
+    "model": "random_forest",
+    "method": "class-stratified percentile bootstrap with duplicate groups sampled as clusters",
+    "confidence_level": 0.95,
+    "alpha": 0.050000000000000044,
+    "seed": 2227,
+    "n_resamples": 2000,
+    "class_counts": {
+      "0": 8,
+      "1": 115
+    },
+    "duplicate_group_count": 123,
+    "metrics": {
+      "roc_auc": {
+        "point_estimate": 0.8668478260869565,
+        "lower": 0.7521739130434784,
+        "upper": 0.9597961956521738,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "balanced_accuracy": {
+        "point_estimate": 0.7619565217391304,
+        "lower": 0.6004755434782609,
+        "upper": 0.8956521739130434,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "accuracy": {
+        "point_estimate": 0.7723577235772358,
+        "lower": 0.6991869918699187,
+        "upper": 0.8455284552845529,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "sensitivity": {
+        "point_estimate": 0.7739130434782608,
+        "lower": 0.6956521739130435,
+        "upper": 0.8521739130434782,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "specificity": {
+        "point_estimate": 0.75,
+        "lower": 0.5,
+        "upper": 1.0,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "precision": {
+        "point_estimate": 0.978021978021978,
+        "lower": 0.9512195121951219,
+        "upper": 1.0,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "f1_score": {
+        "point_estimate": 0.8640776699029126,
+        "lower": 0.8140703517587939,
+        "upper": 0.9107981220657277,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      },
+      "brier_score": {
+        "point_estimate": 0.1623960252935863,
+        "lower": 0.13147785456187894,
+        "upper": 0.19500586946702797,
+        "valid_replicates": 2000,
+        "invalid_replicates": 0
+      }
+    }
+  }
+]
